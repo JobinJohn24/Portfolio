@@ -37,6 +37,7 @@ const Projects = () => {
   ]
 }
   // Featured projects from resume
+  const projectsData = [
   // ---------- Bioinformatics & Genomics ----------
   {
     id: 1,
