@@ -82,13 +82,13 @@ const Contact = () => {
       icon: <FaLinkedin className="text-primary-orange" size={24} />,
       label: 'LinkedIn',
       value: 'Connect on LinkedIn',
-      link: 'https://www.linkedin.com/in/jobinjohn',
+      link: 'https://www.linkedin.com/in/jobin-john-0a5942211/',
     },
     {
       icon: <FaGithub className="text-primary-cyan" size={24} />,
       label: 'GitHub',
       value: 'View GitHub Projects',
-      link: 'https://github.com/<USERNAME>',
+      link: 'https://github.com/JobinJohn24',
     },
   ]
 
