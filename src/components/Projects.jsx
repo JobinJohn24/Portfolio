@@ -158,8 +158,6 @@ const Projects = () => {
   },
 ];
 
-  ]
-
   const filteredProjects =
     activeCategory === 'All' ? projects : projectsData.filter((project) => project.category === activeCategory)
 
