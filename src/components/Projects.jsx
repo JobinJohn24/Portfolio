@@ -35,7 +35,6 @@ const Projects = () => {
     'Tools & Utilities',
     'Sports & Games Analytics',
   ]
-}
   // Featured projects from resume
   const projectsData = [
   // ---------- Bioinformatics & Genomics ----------
@@ -162,7 +161,7 @@ const Projects = () => {
   ]
 
   const filteredProjects =
-    activeCategory === 'All' ? projects : projects.filter((project) => project.category === activeCategory)
+    activeCategory === 'All' ? projects : projectsData.filter((project) => project.category === activeCategory)
 
   const featuredProjects = projects.filter((project) => project.featured)
 
