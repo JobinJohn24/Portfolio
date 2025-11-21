@@ -35,7 +35,7 @@ const Projects = () => {
     'Tools & Utilities',
     'Sports & Games Analytics',
   ]
-
+}
   // Featured projects from resume
   // ---------- Bioinformatics & Genomics ----------
   {
