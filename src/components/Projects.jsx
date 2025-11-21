@@ -38,14 +38,15 @@ const Projects = () => {
 
   // Featured projects from resume
   const projects = [
+    // Featured Projects (from resume)
     {
       id: 1,
-      name: 'Genomic Composition Analysis',
+      name: 'Cross-Species GC Content Analysis',
       description:
-        'Comparative GC-content analysis for pathogenic vs non-pathogenic E. coli using Python, Biopython, and Jupyter. Includes statistical analysis, automated pipelines, and comprehensive visualizations.',
+        'Statistical comparison of GC content across species using ANOVA and t-tests. RNA-seq analysis exploring genomic composition patterns in computational biology.',
       category: 'Bioinformatics & Genomics',
-      tags: ['Python', 'Biopython', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Jupyter'],
-      github: 'https://github.com/<USERNAME>/genomic-composition-analysis',
+      tags: ['Jupyter Notebook', 'Bioinformatics', 'RNA-seq', 'Genomics', 'ANOVA', 'Statistical Analysis'],
+      github: 'https://github.com/JobinJohn24/Cross-Species-GC-Content',
       demo: null,
       featured: true,
     },
@@ -55,69 +56,64 @@ const Projects = () => {
       description:
         'Machine learning model predicting stroke risk from clinical and lifestyle features. Implemented logistic regression, random forest, and XGBoost with comprehensive evaluation metrics including ROC AUC and calibration curves.',
       category: 'Machine Learning & Data Science',
-      tags: ['Python', 'scikit-learn', 'XGBoost', 'Pandas', 'SMOTE', 'Jupyter'],
-      github: 'https://github.com/<USERNAME>/stroke-prediction-model',
+      tags: ['Python', 'Jupyter Notebook', 'Machine Learning', 'Biostatistics', 'XGBoost', 'Predictive Modeling'],
+      github: 'https://github.com/JobinJohn24/Stroke-Prediction-Model',
       demo: null,
       featured: true,
     },
-    // Add more projects here as needed
+
+    // Bioinformatics & Genomics Projects
     {
       id: 3,
-      name: 'Phylogenetic Tree Builder',
-      description: 'Tool for constructing and visualizing phylogenetic trees from sequence alignment data using neighbor-joining and maximum likelihood methods.',
+      name: 'DeBruijn Genome Assembly',
+      description: 'Complete DeBruijn graph assembly pipeline implemented in R for genome sequence reconstruction. Utilizes k-mer analysis and graph theory for efficient genome assembly from FASTA sequences.',
       category: 'Bioinformatics & Genomics',
-      tags: ['Python', 'Biopython', 'ETE Toolkit', 'BLAST'],
-      github: 'https://github.com/<USERNAME>/phylogenetic-tree-builder',
+      tags: ['R', 'Bioinformatics', 'Graph Theory', 'FASTA', 'Genome Assembly', 'K-mers', 'Sequence Analysis'],
+      github: 'https://github.com/JobinJohn24/DeBruijn_Genome_Assembly',
       demo: null,
       featured: false,
     },
     {
       id: 4,
-      name: 'RNA-Seq Analysis Pipeline',
-      description: 'Automated pipeline for RNA sequencing data analysis including quality control, alignment, and differential expression analysis.',
+      name: 'DNA Risk Classification',
+      description: 'Innovative bioinformatics pipeline integrating knot theory with five bioinformatics metrics for DNA sequence risk assessment. Combines mathematical topology with computational biology.',
       category: 'Bioinformatics & Genomics',
-      tags: ['R', 'Bioconductor', 'DESeq2', 'Bash'],
-      github: 'https://github.com/<USERNAME>/rnaseq-pipeline',
+      tags: ['Python', 'Bioinformatics', 'FASTA', 'Knot Theory', 'DNA Sequencing', 'Machine Learning'],
+      github: 'https://github.com/JobinJohn24/DNA_Risk_Classification',
       demo: null,
       featured: false,
     },
     {
       id: 5,
-      name: 'NBA Player Performance Predictor',
-      description: 'Predictive model for NBA player performance metrics using historical game data and advanced statistics.',
-      category: 'Sports & Games Analytics',
-      tags: ['Python', 'scikit-learn', 'Pandas', 'Plotly'],
-      github: 'https://github.com/<USERNAME>/nba-performance-predictor',
+      name: 'Bacterial Growth Simulation',
+      description: 'R-based ODE (Ordinary Differential Equations) model simulating bacterial growth dynamics under antibiotic exposure. Explores computational approaches to understanding microbial behavior.',
+      category: 'Bioinformatics & Genomics',
+      tags: ['R', 'Computational Biology', 'Biostatistics', 'ODE Modeling', 'Bacterial Growth', 'Pharmacodynamics'],
+      github: 'https://github.com/JobinJohn24/Bacterial_Growth_Simulation',
       demo: null,
       featured: false,
     },
+
+    // Machine Learning & Data Science Projects
     {
       id: 6,
-      name: 'Protein Structure Analyzer',
-      description: 'Tool for analyzing protein structures, calculating properties, and visualizing molecular interactions.',
-      category: 'Bioinformatics & Genomics',
-      tags: ['Python', 'Biopython', 'PyMOL', 'NumPy'],
-      github: 'https://github.com/<USERNAME>/protein-structure-analyzer',
+      name: 'Synthetic Patient Generator',
+      description: 'Generative models simulating synthetic patient datasets for drug development and clinical trials. Creates realistic patient records while maintaining privacy for pharmaceutical research.',
+      category: 'Machine Learning & Data Science',
+      tags: ['Jupyter Notebook', 'Bioinformatics', 'Drug Discovery', 'Patient Records', 'Clinical Trials', 'Generative Models'],
+      github: 'https://github.com/JobinJohn24/Synthetic-Patient-Generator',
       demo: null,
       featured: false,
     },
+
+    // Sports & Games Analytics Projects
     {
       id: 7,
-      name: 'Galaxy Classifier',
-      description: 'Convolutional neural network for classifying galaxy morphologies from astronomical survey images.',
-      category: 'Computational Physics / Astro',
-      tags: ['Python', 'TensorFlow', 'Keras', 'NumPy'],
-      github: 'https://github.com/<USERNAME>/galaxy-classifier',
-      demo: null,
-      featured: false,
-    },
-    {
-      id: 8,
-      name: 'Bioinformatics CLI Toolkit',
-      description: 'Command-line interface toolkit with utilities for common bioinformatics tasks including sequence manipulation and file format conversion.',
-      category: 'Tools & Utilities',
-      tags: ['Python', 'Bash', 'Biopython', 'CLI'],
-      github: 'https://github.com/<USERNAME>/bio-cli-toolkit',
+      name: 'EPL Match Predictor',
+      description: 'Decision tree machine learning tool predicting English Premier League match outcomes using sports analytics. Analyzes team statistics, player performance, and historical data for betting insights.',
+      category: 'Sports & Games Analytics',
+      tags: ['Python', 'Sports Analytics', 'Decision Trees', 'Machine Learning', 'Football', 'Data Science'],
+      github: 'https://github.com/JobinJohn24/EPL-Predictor',
       demo: null,
       featured: false,
     },
@@ -261,14 +257,6 @@ const Projects = () => {
             <p className="text-gray-400 text-lg">No projects found in this category yet. Check back soon!</p>
           </div>
         )}
-
-        {/* Note about GitHub username */}
-        <div className={`mt-12 text-center ${isVisible ? 'animate-fade-in delay-400' : 'opacity-0'}`}>
-          <p className="text-gray-500 text-sm">
-            Note: Replace <code className="text-primary-cyan">&lt;USERNAME&gt;</code> in project links with your actual
-            GitHub username
-          </p>
-        </div>
       </div>
     </section>
   )

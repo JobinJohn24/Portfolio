@@ -88,7 +88,7 @@ const Contact = () => {
       icon: <FaGithub className="text-primary-cyan" size={24} />,
       label: 'GitHub',
       value: 'View GitHub Projects',
-      link: 'https://github.com/<USERNAME>',
+      link: 'https://github.com/JobinJohn24',
     },
   ]
 
