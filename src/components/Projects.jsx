@@ -159,9 +159,9 @@ const Projects = () => {
 ];
 
   const filteredProjects =
-    activeCategory === 'All' ? projects : projectsData.filter((project) => project.category === activeCategory)
+    activeCategory === 'All' ? projectsData : projectsData.filter((project) => project.category === activeCategory)
 
-  const featuredProjects = projects.filter((project) => project.featured)
+  const featuredProjects = projectsData.filter((project) => project.featured)
 
   return (
     <section id="projects" ref={sectionRef} className="relative py-20 bg-gradient-to-b from-dark-surface to-dark-bg">
