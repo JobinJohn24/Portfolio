@@ -136,7 +136,7 @@ const Contact = () => {
               <img
                 src="/portfolio_logo.jpeg"
                 alt="Logo"
-                className="w-48 h-48 object-contain opacity-20 mx-auto animate-float"
+                className="w-48 h-48 object-contain opacity-50 mx-auto animate-float"
               />
             </div>
           </div>

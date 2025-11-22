@@ -24,7 +24,7 @@ function App() {
     <div className="relative min-h-screen overflow-x-hidden">
       {/* Background overlay */}
       <div
-        className="fixed inset-0 z-0 opacity-10 bg-cover bg-center bg-fixed"
+        className="fixed inset-0 z-0 opacity-25 bg-cover bg-center bg-fixed"
         style={{ backgroundImage: 'url(/portfolio_background.jpeg)' }}
       />
 
