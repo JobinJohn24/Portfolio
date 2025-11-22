@@ -25,27 +25,41 @@ const Navbar = ({ scrolled }) => {
   return (
     <nav
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled ? 'bg-dark-bg/95 backdrop-blur-md shadow-lg shadow-primary-cyan/10' : 'bg-transparent'
+        scrolled
+          ? 'bg-gradient-to-r from-dark-bg via-dark-surface to-dark-bg backdrop-blur-md shadow-2xl shadow-primary-cyan/20 border-b-2 border-primary-cyan/30'
+          : 'bg-transparent'
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <a href="#hero" onClick={(e) => handleClick(e, '#hero')} className="flex items-center space-x-3">
-            <img src="/portfolio_logo.jpeg" alt="Jobin John Logo" className="h-12 w-12 object-contain" />
-            <span className="text-xl font-bold text-gradient">Jobin John</span>
+          <a href="#hero" onClick={(e) => handleClick(e, '#hero')}
+             className="flex items-center space-x-3 group">
+            <img src="/portfolio_logo.jpeg" alt="Jobin John Logo"
+                 className="h-12 w-12 object-contain transform group-hover:scale-110 group-hover:rotate-12
+                          transition-all duration-300 drop-shadow-[0_0_10px_rgba(0,229,255,0.5)]
+                          group-hover:drop-shadow-[0_0_20px_rgba(0,229,255,0.8)]" />
+            <span className="text-xl font-bold text-gradient group-hover:scale-105 transition-transform duration-300">
+              Jobin John
+            </span>
           </a>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-8">
+          <div className="hidden md:flex space-x-2">
             {navLinks.map((link) => (
               <a
                 key={link.name}
                 href={link.href}
                 onClick={(e) => handleClick(e, link.href)}
-                className="text-gray-300 hover:text-primary-cyan transition-colors duration-200 font-medium"
+                className="relative px-4 py-2 text-gray-300 hover:text-white font-semibold
+                         transition-all duration-300 group overflow-hidden rounded-lg"
               >
-                {link.name}
+                <span className="relative z-10">{link.name}</span>
+                <div className="absolute inset-0 bg-gradient-to-r from-primary-cyan to-primary-teal
+                              scale-x-0 group-hover:scale-x-100 transition-transform duration-300
+                              origin-left opacity-20"></div>
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-primary-cyan to-primary-orange
+                              scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></div>
               </a>
             ))}
           </div>

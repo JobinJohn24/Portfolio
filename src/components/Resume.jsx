@@ -4,7 +4,6 @@ import {
   FaBriefcase,
   FaCode,
   FaTools,
-  FaDownload,
   FaMapMarkerAlt,
   FaCalendarAlt,
   FaExternalLinkAlt,
@@ -114,15 +113,16 @@ const Resume = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className={`section-heading ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>Resume</h2>
 
-        {/* Download Button */}
+        {/* View Resume Button */}
         <div className={`text-center mb-12 ${isVisible ? 'animate-fade-in delay-100' : 'opacity-0'}`}>
           <a
             href="/Jobin's Resume (3) (1).pdf"
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className="btn-primary inline-flex items-center space-x-2"
           >
-            <FaDownload />
-            <span>Download PDF Resume</span>
+            <FaExternalLinkAlt />
+            <span>View Full Resume</span>
           </a>
         </div>
 

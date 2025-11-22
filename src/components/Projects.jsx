@@ -30,10 +30,122 @@ const Projects = () => {
   const categories = [
     'All',
     'Bioinformatics & Genomics',
-    'Machine Learning & Data Science',
-    'Computational Physics / Astro',
-    'Tools & Utilities',
-    'Sports & Games Analytics',
+    'Clinical & Health Data Science',
+    'Sports Analytics & Games',
+    'Physics & Simulation',
+    'Core CS & Foundations',
+  ]
+
+  const projectsData = [
+    // ---------- Bioinformatics & Genomics ----------
+    {
+      id: 1,
+      name: 'DeBruijn Genome Assembly',
+      description: 'Complete De Bruijn graph genome assembly pipeline in R for reconstructing genomes from short-read data.',
+      category: 'Bioinformatics & Genomics',
+      tags: ['R', 'bioinformatics', 'graph-theory', 'genome-assembly', 'sequence-analysis', 'k-mers', 'FASTA'],
+      github: 'https://github.com/JobinJohn24/DeBruijn_Genome_Assembly',
+      demo: null,
+      featured: true,
+    },
+    {
+      id: 2,
+      name: 'Cross-Species GC Content',
+      description: 'Statistical comparison and visualization of GC content across species using ANOVA, t-tests, and post-hoc analysis.',
+      category: 'Bioinformatics & Genomics',
+      tags: ['R', 'bioinformatics', 'genomics', 'rna-seq', 'computational-biology', 'sequence-analysis', 'k-mers'],
+      github: 'https://github.com/JobinJohn24/Cross-Species-GC-Content',
+      demo: null,
+      featured: true,
+    },
+    {
+      id: 3,
+      name: 'DNA Risk Classification',
+      description: 'Bioinformatics pipeline integrating multiple structural and biological metrics to classify DNA sequences by risk.',
+      category: 'Bioinformatics & Genomics',
+      tags: ['R', 'bioinformatics', 'risk-scoring', 'sequence-analysis', 'variant-calling'],
+      github: 'https://github.com/JobinJohn24/DNA_Risk_Classification',
+      demo: null,
+      featured: true,
+    },
+    {
+      id: 4,
+      name: 'Bacterial Growth Simulation',
+      description: 'R-based ODE model simulating bacterial growth under antibiotic exposure with parameter fitting and dosing optimization.',
+      category: 'Bioinformatics & Genomics',
+      tags: ['R', 'computational-biology', 'biostatistics', 'ode-model', 'bacterial-growth', 'microbial-dynamics'],
+      github: 'https://github.com/JobinJohn24/Bacterial_Growth_Simulation',
+      demo: null,
+      featured: false,
+    },
+
+    // ---------- Clinical & Health Data Science ----------
+    {
+      id: 5,
+      name: 'Stroke Prediction Model',
+      description: 'Machine learning model predicting stroke risk from clinical and lifestyle data with full pipeline from EDA to interpretability.',
+      category: 'Clinical & Health Data Science',
+      tags: ['Python', 'machine-learning', 'biostatistics', 'predictive-modeling', 'clinical-data', 'Jupyter'],
+      github: 'https://github.com/JobinJohn24/Stroke-Prediction-Model',
+      demo: null,
+      featured: true,
+    },
+    {
+      id: 6,
+      name: 'Synthetic Patient Generator',
+      description: 'Generative modeling pipeline that creates realistic synthetic patient datasets for privacy-preserving drug development.',
+      category: 'Clinical & Health Data Science',
+      tags: ['Python', 'bioinformatics', 'synthetic-data', 'drug-discovery', 'clinical-trials', 'Jupyter'],
+      github: 'https://github.com/JobinJohn24/Synthetic-Patient-Generator',
+      demo: null,
+      featured: true,
+    },
+
+    // ---------- Sports Analytics & Games ----------
+    {
+      id: 7,
+      name: 'EPL Predictor',
+      description: 'Python-based decision tree model that predicts English Premier League match outcomes and powers a betting EV dashboard.',
+      category: 'Sports Analytics & Games',
+      tags: ['Python', 'sports-analytics', 'decision-trees', 'betting-models', 'data-visualization'],
+      github: 'https://github.com/JobinJohn24/EPL-Predictor',
+      demo: null,
+      featured: true,
+    },
+    {
+      id: 8,
+      name: 'Eagles Chess Engine',
+      description: 'Philadelphia Eagles–themed chess engine with a C++ SFML GUI, combining classic search algorithms with a custom UI.',
+      category: 'Sports Analytics & Games',
+      tags: ['C++', 'SFML', 'chess-engine', 'game-dev', 'GUI'],
+      github: 'https://github.com/JobinJohn24/Eagles-Chess-Engine',
+      demo: null,
+      featured: false,
+    },
+
+    // ---------- Physics & Simulation ----------
+    {
+      id: 9,
+      name: 'Black Hole Simulator',
+      description: 'C++ simulator of particle orbits around a black hole using numerical methods, with 2D/3D visualization of trajectories.',
+      category: 'Physics & Simulation',
+      tags: ['C++', 'numerical-methods', 'astrophysics', 'simulation', 'visualization'],
+      github: 'https://github.com/JobinJohn24/Black-Hole-Simulator',
+      demo: null,
+      featured: true,
+    },
+
+    // ---------- Core CS & Foundations ----------
+    {
+      id: 10,
+      name: 'Data Structures & Algorithms',
+      description: 'Implementation of classic data structures and algorithms in C++ with a focus on performance and clean abstractions.',
+      category: 'Core CS & Foundations',
+      tags: ['C++', 'data-structures', 'algorithms', 'cs-fundamentals'],
+      github: 'https://github.com/JobinJohn24/Data_Structures_and_Algorithms',
+      demo: null,
+      featured: false,
+    },
   ]
   // Featured projects from resume
   const projectsData = [
@@ -224,19 +336,27 @@ const Projects = () => {
         )}
 
         {/* Category Filter */}
-        <div className={`mb-8 ${isVisible ? 'animate-slide-up delay-200' : 'opacity-0'}`}>
-          <div className="flex flex-wrap gap-3 justify-center">
-            {categories.map((category) => (
+        <div className={`mb-12 ${isVisible ? 'animate-slide-up delay-200' : 'opacity-0'}`}>
+          <div className="flex flex-wrap gap-4 justify-center">
+            {categories.map((category, index) => (
               <button
                 key={category}
                 onClick={() => setActiveCategory(category)}
-                className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
+                className={`group relative px-6 py-3 rounded-xl font-bold transition-all duration-300 overflow-hidden ${
                   activeCategory === category
-                    ? 'bg-gradient-to-r from-primary-cyan to-primary-teal text-white shadow-lg shadow-primary-cyan/30'
-                    : 'bg-dark-elevated text-gray-300 hover:bg-dark-surface hover:text-primary-cyan border border-gray-800'
+                    ? 'bg-gradient-to-r from-primary-cyan via-primary-teal to-accent-green text-white shadow-2xl shadow-primary-cyan/50 scale-110'
+                    : 'bg-gradient-to-br from-dark-elevated to-dark-surface text-gray-300 hover:text-white border-2 border-gray-800 hover:border-primary-cyan hover:scale-105 hover:shadow-xl hover:shadow-primary-cyan/30'
                 }`}
               >
-                {category}
+                <span className="relative z-10">{category}</span>
+                {activeCategory !== category && (
+                  <div className="absolute inset-0 bg-gradient-to-r from-primary-cyan/20 to-primary-orange/20
+                                scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+                )}
+                {activeCategory === category && (
+                  <div className="absolute inset-0 bg-gradient-to-r from-primary-cyan via-primary-teal to-accent-green
+                                opacity-100 animate-gradient-x" style={{ backgroundSize: '200% 200%' }}></div>
+                )}
               </button>
             ))}
           </div>
@@ -296,14 +416,6 @@ const Projects = () => {
             <p className="text-gray-400 text-lg">No projects found in this category yet. Check back soon!</p>
           </div>
         )}
-
-        {/* Note about GitHub username */}
-        <div className={`mt-12 text-center ${isVisible ? 'animate-fade-in delay-400' : 'opacity-0'}`}>
-          <p className="text-gray-500 text-sm">
-            Note: Replace <code className="text-primary-cyan">&lt;USERNAME&gt;</code> in project links with your actual
-            GitHub username
-          </p>
-        </div>
       </div>
     </section>
   )

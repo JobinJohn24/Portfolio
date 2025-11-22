@@ -28,24 +28,28 @@ const About = () => {
 
   const highlights = [
     {
-      icon: <FaDna className="text-primary-cyan" size={32} />,
+      icon: <FaDna className="text-primary-cyan" size={40} />,
       title: 'Bioinformatics',
       description: 'Specialized in genomics and computational biology',
+      color: 'from-primary-cyan to-primary-teal',
     },
     {
-      icon: <FaLaptopCode className="text-primary-teal" size={32} />,
+      icon: <FaLaptopCode className="text-accent-green" size={40} />,
       title: 'Data Science',
       description: 'Machine learning and statistical analysis',
+      color: 'from-accent-green to-primary-teal',
     },
     {
-      icon: <FaRocket className="text-primary-orange" size={32} />,
+      icon: <FaRocket className="text-primary-orange" size={40} />,
       title: 'Innovation',
       description: 'Space-inspired problem solving approaches',
+      color: 'from-primary-orange to-accent-pink',
     },
     {
-      icon: <FaChartLine className="text-primary-cyan" size={32} />,
+      icon: <FaChartLine className="text-accent-purple" size={40} />,
       title: 'Analytics',
       description: 'Data-driven research and insights',
+      color: 'from-accent-purple to-accent-pink',
     },
   ]
 
@@ -89,11 +93,31 @@ const About = () => {
             {highlights.map((item, index) => (
               <div
                 key={index}
-                className="card text-center hover:scale-105 transition-transform duration-300"
+                className="group relative card text-center hover:scale-110 transition-all duration-300
+                          bg-gradient-to-br from-dark-elevated via-dark-surface to-dark-bg
+                          hover:shadow-2xl cursor-pointer"
+                style={{ animationDelay: `${index * 0.1}s` }}
               >
-                <div className="flex justify-center mb-4">{item.icon}</div>
-                <h3 className="text-xl font-semibold text-white mb-2">{item.title}</h3>
-                <p className="text-gray-400 text-sm">{item.description}</p>
+                {/* Gradient background on hover */}
+                <div className={`absolute inset-0 bg-gradient-to-br ${item.color} opacity-0 group-hover:opacity-10
+                              rounded-xl transition-opacity duration-300`}></div>
+
+                <div className="relative z-10">
+                  <div className="flex justify-center mb-4 transform group-hover:scale-125 group-hover:rotate-12 transition-all duration-300">
+                    {item.icon}
+                  </div>
+                  <h3 className="text-xl font-bold text-white mb-2 group-hover:text-transparent group-hover:bg-clip-text
+                               group-hover:bg-gradient-to-r group-hover:${item.color} transition-all duration-300">
+                    {item.title}
+                  </h3>
+                  <p className="text-gray-400 text-sm group-hover:text-gray-300 transition-colors">{item.description}</p>
+                </div>
+
+                {/* Decorative corner elements */}
+                <div className="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-primary-cyan opacity-0
+                              group-hover:opacity-100 transition-opacity duration-300 rounded-tr-xl"></div>
+                <div className="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-primary-orange opacity-0
+                              group-hover:opacity-100 transition-opacity duration-300 rounded-bl-xl"></div>
               </div>
             ))}
           </div>

@@ -120,12 +120,21 @@ const Contact = () => {
                   href={info.link}
                   target={info.link.startsWith('http') ? '_blank' : '_self'}
                   rel={info.link.startsWith('http') ? 'noopener noreferrer' : ''}
-                  className="card flex items-center space-x-4 hover:scale-105 transition-transform duration-300"
+                  className="group card flex items-center space-x-4 hover:scale-110 hover:-translate-y-1
+                           transition-all duration-300 relative overflow-hidden
+                           border-2 border-gray-800 hover:border-primary-cyan
+                           hover:shadow-2xl hover:shadow-primary-cyan/40"
                 >
-                  <div className="flex-shrink-0">{info.icon}</div>
-                  <div>
-                    <p className="text-sm text-gray-400">{info.label}</p>
-                    <p className="text-white font-medium">{info.value}</p>
+                  {/* Animated background */}
+                  <div className="absolute inset-0 bg-gradient-to-r from-primary-cyan/0 via-primary-cyan/10 to-primary-cyan/0
+                                translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
+
+                  <div className="flex-shrink-0 relative z-10 transform group-hover:scale-125 group-hover:rotate-12 transition-all duration-300">
+                    {info.icon}
+                  </div>
+                  <div className="relative z-10">
+                    <p className="text-sm text-gray-400 group-hover:text-primary-cyan transition-colors">{info.label}</p>
+                    <p className="text-white font-semibold group-hover:text-primary-cyan transition-colors">{info.value}</p>
                   </div>
                 </a>
               ))}
@@ -136,7 +145,7 @@ const Contact = () => {
               <img
                 src="/portfolio_logo.jpeg"
                 alt="Logo"
-                className="w-48 h-48 object-contain opacity-20 mx-auto animate-float"
+                className="w-48 h-48 object-contain opacity-50 mx-auto animate-float"
               />
             </div>
           </div>
@@ -154,8 +163,11 @@ const Contact = () => {
                   name="name"
                   value={formData.name}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-dark-surface border border-gray-700 rounded-lg text-white
-                           focus:outline-none focus:border-primary-cyan focus:ring-2 focus:ring-primary-cyan/20
+                  className="w-full px-4 py-3 bg-gradient-to-br from-dark-surface to-dark-bg
+                           border-2 border-gray-700 rounded-lg text-white
+                           focus:outline-none focus:border-primary-cyan focus:ring-4 focus:ring-primary-cyan/30
+                           focus:shadow-lg focus:shadow-primary-cyan/20
+                           hover:border-gray-600
                            transition-all duration-300"
                   placeholder="John Doe"
                   required
@@ -172,8 +184,11 @@ const Contact = () => {
                   name="email"
                   value={formData.email}
                   onChange={handleChange}
-                  className="w-full px-4 py-3 bg-dark-surface border border-gray-700 rounded-lg text-white
-                           focus:outline-none focus:border-primary-cyan focus:ring-2 focus:ring-primary-cyan/20
+                  className="w-full px-4 py-3 bg-gradient-to-br from-dark-surface to-dark-bg
+                           border-2 border-gray-700 rounded-lg text-white
+                           focus:outline-none focus:border-primary-teal focus:ring-4 focus:ring-primary-teal/30
+                           focus:shadow-lg focus:shadow-primary-teal/20
+                           hover:border-gray-600
                            transition-all duration-300"
                   placeholder="john@example.com"
                   required
@@ -190,8 +205,11 @@ const Contact = () => {
                   value={formData.message}
                   onChange={handleChange}
                   rows="6"
-                  className="w-full px-4 py-3 bg-dark-surface border border-gray-700 rounded-lg text-white
-                           focus:outline-none focus:border-primary-cyan focus:ring-2 focus:ring-primary-cyan/20
+                  className="w-full px-4 py-3 bg-gradient-to-br from-dark-surface to-dark-bg
+                           border-2 border-gray-700 rounded-lg text-white
+                           focus:outline-none focus:border-accent-purple focus:ring-4 focus:ring-accent-purple/30
+                           focus:shadow-lg focus:shadow-accent-purple/20
+                           hover:border-gray-600
                            transition-all duration-300 resize-none"
                   placeholder="Tell me about your project or inquiry..."
                   required

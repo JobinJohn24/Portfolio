@@ -112,18 +112,24 @@ const Skills = () => {
                 {category.skills.map((skill, skillIndex) => (
                   <div
                     key={skill.name}
-                    className="group flex items-center space-x-3 p-3 rounded-lg bg-dark-surface border border-gray-800
-                             hover:border-primary-cyan/50 hover:bg-dark-elevated transition-all duration-300 hover:scale-105"
+                    className="group flex items-center space-x-3 p-3 rounded-lg
+                             bg-gradient-to-br from-dark-surface to-dark-bg
+                             border-2 border-gray-800
+                             hover:border-primary-cyan hover:shadow-lg hover:shadow-primary-cyan/30
+                             transition-all duration-300 hover:scale-110 hover:-translate-y-1
+                             cursor-pointer relative overflow-hidden"
                   >
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-primary-cyan/5 to-transparent
+                                  translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-500"></div>
                     {skill.icon && (
-                      <span className={`${skill.color} text-2xl group-hover:scale-110 transition-transform duration-300`}>
+                      <span className={`${skill.color} text-2xl group-hover:scale-125 group-hover:rotate-12 transition-all duration-300 relative z-10`}>
                         {skill.icon}
                       </span>
                     )}
                     {!skill.icon && (
-                      <div className={`w-2 h-2 rounded-full ${skill.color.replace('text-', 'bg-')}`} />
+                      <div className={`w-3 h-3 rounded-full ${skill.color.replace('text-', 'bg-')} group-hover:scale-150 transition-transform duration-300 relative z-10`} />
                     )}
-                    <span className="text-gray-300 font-medium group-hover:text-white transition-colors">
+                    <span className="text-gray-300 font-semibold group-hover:text-primary-cyan transition-colors relative z-10">
                       {skill.name}
                     </span>
                   </div>
@@ -135,14 +141,16 @@ const Skills = () => {
 
         {/* DNA/Rocket themed divider */}
         <div className={`mt-16 text-center ${isVisible ? 'animate-fade-in delay-400' : 'opacity-0'}`}>
-          <div className="flex items-center justify-center space-x-4 text-primary-cyan">
-            <div className="h-px w-32 bg-gradient-to-r from-transparent to-primary-cyan" />
-            <span className="text-4xl">🧬</span>
-            <span className="text-4xl">🚀</span>
-            <div className="h-px w-32 bg-gradient-to-l from-transparent to-primary-orange" />
+          <div className="flex items-center justify-center space-x-4">
+            <div className="h-1 w-32 bg-gradient-to-r from-transparent via-primary-cyan to-primary-teal rounded-full" />
+            <span className="text-5xl animate-spin-slow drop-shadow-[0_0_10px_rgba(0,229,255,0.6)]">🧬</span>
+            <span className="text-5xl animate-bounce-slow drop-shadow-[0_0_10px_rgba(255,112,67,0.6)]">🚀</span>
+            <div className="h-1 w-32 bg-gradient-to-l from-transparent via-primary-orange to-accent-pink rounded-full" />
           </div>
-          <p className="mt-6 text-gray-400 text-lg">
-            Combining bioinformatics expertise with data science innovation
+          <p className="mt-6 text-xl font-semibold">
+            <span className="bg-gradient-to-r from-primary-cyan via-accent-green to-primary-orange bg-clip-text text-transparent">
+              Combining bioinformatics expertise with data science innovation
+            </span>
           </p>
         </div>
       </div>
