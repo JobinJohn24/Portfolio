@@ -81,16 +81,10 @@ const About = () => {
             </p>
 
             <p className="text-gray-300 text-lg leading-relaxed">
-              I'm passionate about using data science to uncover insights in genomics, develop predictive models for
-              healthcare, and explore computational approaches inspired by both biology and space exploration. Whether
-              it's analyzing GC content in pathogenic bacteria or building stroke prediction models, I thrive on
-              projects that combine rigorous analysis with real-world impact.
-            </p>
-
-            <p className="text-gray-300 text-lg leading-relaxed">
-              Beyond bioinformatics, I'm also interested in{' '}
-              <span className="text-primary-orange font-semibold">sports analytics</span> and continuously expanding my
-              computational toolkit to solve diverse data-driven challenges.
+              I'm genuinely motivated by how data science can reveal hidden patterns in genomics, strengthen predictive
+              models in healthcare, and open the door to computational ideas shaped by both biology and the cosmos. Whether
+              I'm examining GC-content trends in pathogenic bacteria or developing models to predict stroke risk, I'm at my
+              best when a project blends deep analysis with real, tangible impact.
             </p>
           </div>
 
