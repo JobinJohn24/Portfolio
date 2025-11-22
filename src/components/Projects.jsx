@@ -214,19 +214,27 @@ const Projects = () => {
         )}
 
         {/* Category Filter */}
-        <div className={`mb-8 ${isVisible ? 'animate-slide-up delay-200' : 'opacity-0'}`}>
-          <div className="flex flex-wrap gap-3 justify-center">
-            {categories.map((category) => (
+        <div className={`mb-12 ${isVisible ? 'animate-slide-up delay-200' : 'opacity-0'}`}>
+          <div className="flex flex-wrap gap-4 justify-center">
+            {categories.map((category, index) => (
               <button
                 key={category}
                 onClick={() => setActiveCategory(category)}
-                className={`px-4 py-2 rounded-lg font-medium transition-all duration-300 ${
+                className={`group relative px-6 py-3 rounded-xl font-bold transition-all duration-300 overflow-hidden ${
                   activeCategory === category
-                    ? 'bg-gradient-to-r from-primary-cyan to-primary-teal text-white shadow-lg shadow-primary-cyan/30'
-                    : 'bg-dark-elevated text-gray-300 hover:bg-dark-surface hover:text-primary-cyan border border-gray-800'
+                    ? 'bg-gradient-to-r from-primary-cyan via-primary-teal to-accent-green text-white shadow-2xl shadow-primary-cyan/50 scale-110'
+                    : 'bg-gradient-to-br from-dark-elevated to-dark-surface text-gray-300 hover:text-white border-2 border-gray-800 hover:border-primary-cyan hover:scale-105 hover:shadow-xl hover:shadow-primary-cyan/30'
                 }`}
               >
-                {category}
+                <span className="relative z-10">{category}</span>
+                {activeCategory !== category && (
+                  <div className="absolute inset-0 bg-gradient-to-r from-primary-cyan/20 to-primary-orange/20
+                                scale-x-0 group-hover:scale-x-100 transition-transform duration-300 origin-left"></div>
+                )}
+                {activeCategory === category && (
+                  <div className="absolute inset-0 bg-gradient-to-r from-primary-cyan via-primary-teal to-accent-green
+                                opacity-100 animate-gradient-x" style={{ backgroundSize: '200% 200%' }}></div>
+                )}
               </button>
             ))}
           </div>

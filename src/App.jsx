@@ -24,9 +24,13 @@ function App() {
     <div className="relative min-h-screen overflow-x-hidden">
       {/* Background overlay */}
       <div
-        className="fixed inset-0 z-0 opacity-25 bg-cover bg-center bg-fixed"
+        className="fixed inset-0 z-0 opacity-40 bg-cover bg-center bg-fixed"
         style={{ backgroundImage: 'url(/portfolio_background.jpeg)' }}
       />
+
+      {/* Animated gradient overlay */}
+      <div className="fixed inset-0 z-0 bg-gradient-to-br from-primary-cyan/10 via-accent-purple/10 to-primary-orange/10 animate-gradient-x"
+           style={{ backgroundSize: '400% 400%' }} />
 
       {/* Main content */}
       <div className="relative z-10">
