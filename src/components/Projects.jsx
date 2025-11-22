@@ -45,7 +45,7 @@ const Projects = () => {
       'Complete De Bruijn graph genome assembly pipeline in R for reconstructing genomes from short-read data.',
     category: 'Bioinformatics & Genomics',
     tags: ['R', 'bioinformatics', 'graph-theory', 'genome-assembly', 'sequence-analysis', 'k-mers', 'FASTA'],
-    github: 'https://github.com/JobinJohn24/DeBruijn_Genome_Assembly',
+    github: 'https://github.com/JobinJohn24/DeBruijn_Genome_Asembly',
     demo: null,
     featured: true,
   },
