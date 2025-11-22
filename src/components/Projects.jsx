@@ -55,7 +55,7 @@ const Projects = () => {
     description:
       'Statistical comparison and visualization of GC content across species using ANOVA, t-tests, and post-hoc analysis.',
     category: 'Bioinformatics & Genomics',
-    tags: ['Python', 'bioinformatics', 'genomics', 'ma-seq', 'computational-biology', 'sequence-analysis', 'k-mers'],
+    tags: ['Python', 'Jupyter Notebook', 'bioinformatics', 'genomics', 'ma-seq', 'computational-biology', 'sequence-analysis', 'k-mers'],
     github: 'https://github.com/JobinJohn24/Cross-Species-GC-Content',
     demo: null,
     featured: true,
@@ -66,7 +66,7 @@ const Projects = () => {
     description:
       'Bioinformatics pipeline integrating multiple structural and biological metrics to classify DNA sequences by risk.',
     category: 'Bioinformatics & Genomics',
-    tags: ['R', 'bioinformatics', 'risk-scoring', 'sequence-analysis', 'variant-calling'],
+    tags: ['Python', 'fasta', 'knot-theory', 'fasta-sequence', 'bioinformatics', 'risk-scoring', 'sequence-analysis', 'variant-calling'],
     github: 'https://github.com/JobinJohn24/DNA_Risk_Classification',
     demo: null,
     featured: true,
@@ -90,7 +90,7 @@ const Projects = () => {
     description:
       'Machine learning model predicting stroke risk from clinical and lifestyle data with full pipeline from EDA to interpretability.',
     category: 'Clinical & Health Data Science',
-    tags: ['Python', 'machine-learning', 'biostatistics', 'predictive-modeling', 'clinical-data', 'Jupyter'],
+    tags: ['Python', 'Jupyter Notebook', 'machine-learning', 'biostatistics', 'predictive-modeling', 'clinical-data', 'Jupyter'],
     github: 'https://github.com/JobinJohn24/Stroke-Prediction-Model',
     demo: null,
     featured: true,
@@ -101,7 +101,7 @@ const Projects = () => {
     description:
       'Generative modeling pipeline that creates realistic synthetic patient datasets for privacy-preserving drug development.',
     category: 'Clinical & Health Data Science',
-    tags: ['R', 'bioinformatics', 'synthetic-data', 'drug-discovery', 'clinical-trials', 'Jupyter'],
+    tags: ['Python', 'Jupyter Notebook', 'bioinformatics', 'synthetic-data', 'drug-discovery', 'clinical-trials', 'Jupyter'],
     github: 'https://github.com/JobinJohn24/Synthetic-Patient-Generator',
     demo: null,
     featured: true,
