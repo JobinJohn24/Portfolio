@@ -14,86 +14,48 @@
 
 @layer components {
   .btn-primary {
-    @apply bg-gradient-to-r from-primary-cyan via-primary-teal to-primary-cyan text-white font-bold py-3 px-8 rounded-lg
-           shadow-lg shadow-primary-cyan/40 hover:shadow-2xl hover:shadow-primary-cyan/60
-           transition-all duration-300 hover:scale-110 hover:-translate-y-1 relative overflow-hidden;
-    background-size: 200% auto;
-    animation: gradient-x 3s ease infinite;
-  }
-
-  .btn-primary:hover {
-    background-position: right center;
+    @apply bg-gradient-to-r from-primary-cyan to-primary-teal text-white font-semibold py-3 px-6 rounded-lg
+           hover:shadow-lg hover:shadow-primary-cyan/50 transition-all duration-300 hover:scale-105;
   }
 
   .btn-secondary {
-    @apply bg-transparent border-2 border-primary-orange text-primary-orange font-bold py-3 px-8 rounded-lg
-           hover:bg-primary-orange hover:text-white hover:border-primary-orange
-           shadow-lg shadow-primary-orange/30 hover:shadow-2xl hover:shadow-primary-orange/50
-           transition-all duration-300 hover:scale-110 hover:-translate-y-1 relative overflow-hidden;
+    @apply bg-transparent border-2 border-primary-orange text-primary-orange font-semibold py-3 px-6 rounded-lg
+           hover:bg-primary-orange hover:text-white transition-all duration-300 hover:scale-105;
   }
 
   .section-heading {
-    @apply text-4xl md:text-5xl font-extrabold mb-12 text-center relative;
-    background: linear-gradient(135deg, #00E5FF 0%, #FF7043 50%, #9C27B0 100%);
-    background-size: 200% auto;
+    @apply text-3xl md:text-4xl font-bold mb-8 text-center;
+    background: linear-gradient(135deg, #00D9FF 0%, #FF6B35 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    animation: gradient-x 4s ease infinite;
-    filter: drop-shadow(0 0 10px rgba(0, 229, 255, 0.3));
   }
 
   .card {
-    @apply bg-gradient-to-br from-dark-elevated to-dark-surface rounded-xl p-6
-           border-2 border-gray-800 hover:border-primary-cyan
-           transition-all duration-300 hover:shadow-2xl hover:shadow-primary-cyan/30
-           hover:scale-105 hover:-translate-y-2 relative overflow-hidden;
-  }
-
-  .card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: -100%;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(90deg, transparent, rgba(0, 229, 255, 0.1), transparent);
-    transition: left 0.5s ease;
-  }
-
-  .card:hover::before {
-    left: 100%;
+    @apply bg-dark-elevated rounded-xl p-6 border border-gray-800 hover:border-primary-cyan/50
+           transition-all duration-300 hover:shadow-lg hover:shadow-primary-cyan/20;
   }
 
   .tag {
-    @apply bg-gradient-to-r from-dark-surface to-dark-elevated border-2 border-primary-cyan/50
-           text-primary-cyan text-xs px-3 py-1.5 rounded-full font-mono
-           hover:bg-primary-cyan/20 hover:border-primary-cyan hover:scale-110
-           transition-all duration-200 cursor-pointer shadow-sm hover:shadow-lg hover:shadow-primary-cyan/30;
+    @apply bg-dark-surface border border-primary-cyan/30 text-primary-cyan text-xs px-3 py-1 rounded-full
+           font-mono hover:bg-primary-cyan/10 transition-colors duration-200;
   }
 }
 
 @layer utilities {
   .text-gradient {
-    background: linear-gradient(135deg, #00E5FF 0%, #FF7043 50%, #9C27B0 100%);
-    background-size: 200% auto;
+    background: linear-gradient(135deg, #00D9FF 0%, #FF6B35 100%);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
-    animation: gradient-x 4s ease infinite;
   }
 
   .glow-cyan {
-    text-shadow: 0 0 30px rgba(0, 229, 255, 0.8), 0 0 60px rgba(0, 229, 255, 0.4);
+    text-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
   }
 
   .glow-orange {
-    text-shadow: 0 0 30px rgba(255, 112, 67, 0.8), 0 0 60px rgba(255, 112, 67, 0.4);
-  }
-
-  .interactive-border {
-    border-image: linear-gradient(135deg, #00E5FF, #FF7043, #9C27B0) 1;
-    animation: gradient-x 3s ease infinite;
+    text-shadow: 0 0 20px rgba(255, 107, 53, 0.5);
   }
 }
 

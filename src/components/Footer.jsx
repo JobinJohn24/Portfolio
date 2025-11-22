@@ -7,14 +7,14 @@ const Footer = () => {
     <footer className="relative bg-dark-bg border-t border-gray-800">
       {/* Background with logo */}
       <div
-        className="absolute inset-0 opacity-20 bg-cover bg-center"
+        className="absolute inset-0 opacity-5 bg-cover bg-center"
         style={{ backgroundImage: 'url(/portfolio_background.jpeg)' }}
       />
 
       <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col items-center space-y-4">
           {/* Logo */}
-          <img src="/portfolio_logo.jpeg" alt="Jobin John Logo" className="h-16 w-16 object-contain opacity-90" />
+          <img src="/portfolio_logo.jpeg" alt="Jobin John Logo" className="h-16 w-16 object-contain opacity-80" />
 
           {/* Copyright */}
           <p className="text-gray-400 text-center flex items-center space-x-2">
