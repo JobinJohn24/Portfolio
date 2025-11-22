@@ -30,99 +30,128 @@ const Projects = () => {
   const categories = [
     'All',
     'Bioinformatics & Genomics',
-    'Machine Learning & Data Science',
-    'Computational Physics / Astro',
-    'Tools & Utilities',
-    'Sports & Games Analytics',
+    'Clinical & Health Data Science',
+    'Sports Analytics & Games',
+    'Physics & Simulation',
+    'Core CS & Foundations',
   ]
 
-  // Featured projects from resume
-  const projects = [
-    // Featured Projects (from resume)
+  const projectsData = [
+    // ---------- Bioinformatics & Genomics ----------
     {
       id: 1,
-      name: 'Cross-Species GC Content Analysis',
-      description:
-        'Statistical comparison of GC content across species using ANOVA and t-tests. RNA-seq analysis exploring genomic composition patterns in computational biology.',
+      name: 'DeBruijn Genome Assembly',
+      description: 'Complete De Bruijn graph genome assembly pipeline in R for reconstructing genomes from short-read data.',
       category: 'Bioinformatics & Genomics',
-      tags: ['Jupyter Notebook', 'Bioinformatics', 'RNA-seq', 'Genomics', 'ANOVA', 'Statistical Analysis'],
-      github: 'https://github.com/JobinJohn24/Cross-Species-GC-Content',
+      tags: ['R', 'bioinformatics', 'graph-theory', 'genome-assembly', 'sequence-analysis', 'k-mers', 'FASTA'],
+      github: 'https://github.com/JobinJohn24/DeBruijn_Genome_Assembly',
       demo: null,
       featured: true,
     },
     {
       id: 2,
-      name: 'Stroke Prediction Model',
-      description:
-        'Machine learning model predicting stroke risk from clinical and lifestyle features. Implemented logistic regression, random forest, and XGBoost with comprehensive evaluation metrics including ROC AUC and calibration curves.',
-      category: 'Machine Learning & Data Science',
-      tags: ['Python', 'Jupyter Notebook', 'Machine Learning', 'Biostatistics', 'XGBoost', 'Predictive Modeling'],
-      github: 'https://github.com/JobinJohn24/Stroke-Prediction-Model',
+      name: 'Cross-Species GC Content',
+      description: 'Statistical comparison and visualization of GC content across species using ANOVA, t-tests, and post-hoc analysis.',
+      category: 'Bioinformatics & Genomics',
+      tags: ['R', 'bioinformatics', 'genomics', 'rna-seq', 'computational-biology', 'sequence-analysis', 'k-mers'],
+      github: 'https://github.com/JobinJohn24/Cross-Species-GC-Content',
       demo: null,
       featured: true,
     },
-
-    // Bioinformatics & Genomics Projects
     {
       id: 3,
-      name: 'DeBruijn Genome Assembly',
-      description: 'Complete DeBruijn graph assembly pipeline implemented in R for genome sequence reconstruction. Utilizes k-mer analysis and graph theory for efficient genome assembly from FASTA sequences.',
+      name: 'DNA Risk Classification',
+      description: 'Bioinformatics pipeline integrating multiple structural and biological metrics to classify DNA sequences by risk.',
       category: 'Bioinformatics & Genomics',
-      tags: ['R', 'Bioinformatics', 'Graph Theory', 'FASTA', 'Genome Assembly', 'K-mers', 'Sequence Analysis'],
-      github: 'https://github.com/JobinJohn24/DeBruijn_Genome_Assembly',
+      tags: ['R', 'bioinformatics', 'risk-scoring', 'sequence-analysis', 'variant-calling'],
+      github: 'https://github.com/JobinJohn24/DNA_Risk_Classification',
       demo: null,
-      featured: false,
+      featured: true,
     },
     {
       id: 4,
-      name: 'DNA Risk Classification',
-      description: 'Innovative bioinformatics pipeline integrating knot theory with five bioinformatics metrics for DNA sequence risk assessment. Combines mathematical topology with computational biology.',
-      category: 'Bioinformatics & Genomics',
-      tags: ['Python', 'Bioinformatics', 'FASTA', 'Knot Theory', 'DNA Sequencing', 'Machine Learning'],
-      github: 'https://github.com/JobinJohn24/DNA_Risk_Classification',
-      demo: null,
-      featured: false,
-    },
-    {
-      id: 5,
       name: 'Bacterial Growth Simulation',
-      description: 'R-based ODE (Ordinary Differential Equations) model simulating bacterial growth dynamics under antibiotic exposure. Explores computational approaches to understanding microbial behavior.',
+      description: 'R-based ODE model simulating bacterial growth under antibiotic exposure with parameter fitting and dosing optimization.',
       category: 'Bioinformatics & Genomics',
-      tags: ['R', 'Computational Biology', 'Biostatistics', 'ODE Modeling', 'Bacterial Growth', 'Pharmacodynamics'],
+      tags: ['R', 'computational-biology', 'biostatistics', 'ode-model', 'bacterial-growth', 'microbial-dynamics'],
       github: 'https://github.com/JobinJohn24/Bacterial_Growth_Simulation',
       demo: null,
       featured: false,
     },
 
-    // Machine Learning & Data Science Projects
+    // ---------- Clinical & Health Data Science ----------
+    {
+      id: 5,
+      name: 'Stroke Prediction Model',
+      description: 'Machine learning model predicting stroke risk from clinical and lifestyle data with full pipeline from EDA to interpretability.',
+      category: 'Clinical & Health Data Science',
+      tags: ['Python', 'machine-learning', 'biostatistics', 'predictive-modeling', 'clinical-data', 'Jupyter'],
+      github: 'https://github.com/JobinJohn24/Stroke-Prediction-Model',
+      demo: null,
+      featured: true,
+    },
     {
       id: 6,
       name: 'Synthetic Patient Generator',
-      description: 'Generative models simulating synthetic patient datasets for drug development and clinical trials. Creates realistic patient records while maintaining privacy for pharmaceutical research.',
-      category: 'Machine Learning & Data Science',
-      tags: ['Jupyter Notebook', 'Bioinformatics', 'Drug Discovery', 'Patient Records', 'Clinical Trials', 'Generative Models'],
+      description: 'Generative modeling pipeline that creates realistic synthetic patient datasets for privacy-preserving drug development.',
+      category: 'Clinical & Health Data Science',
+      tags: ['Python', 'bioinformatics', 'synthetic-data', 'drug-discovery', 'clinical-trials', 'Jupyter'],
       github: 'https://github.com/JobinJohn24/Synthetic-Patient-Generator',
+      demo: null,
+      featured: true,
+    },
+
+    // ---------- Sports Analytics & Games ----------
+    {
+      id: 7,
+      name: 'EPL Predictor',
+      description: 'Python-based decision tree model that predicts English Premier League match outcomes and powers a betting EV dashboard.',
+      category: 'Sports Analytics & Games',
+      tags: ['Python', 'sports-analytics', 'decision-trees', 'betting-models', 'data-visualization'],
+      github: 'https://github.com/JobinJohn24/EPL-Predictor',
+      demo: null,
+      featured: true,
+    },
+    {
+      id: 8,
+      name: 'Eagles Chess Engine',
+      description: 'Philadelphia Eagles–themed chess engine with a C++ SFML GUI, combining classic search algorithms with a custom UI.',
+      category: 'Sports Analytics & Games',
+      tags: ['C++', 'SFML', 'chess-engine', 'game-dev', 'GUI'],
+      github: 'https://github.com/JobinJohn24/Eagles-Chess-Engine',
       demo: null,
       featured: false,
     },
 
-    // Sports & Games Analytics Projects
+    // ---------- Physics & Simulation ----------
     {
-      id: 7,
-      name: 'EPL Match Predictor',
-      description: 'Decision tree machine learning tool predicting English Premier League match outcomes using sports analytics. Analyzes team statistics, player performance, and historical data for betting insights.',
-      category: 'Sports & Games Analytics',
-      tags: ['Python', 'Sports Analytics', 'Decision Trees', 'Machine Learning', 'Football', 'Data Science'],
-      github: 'https://github.com/JobinJohn24/EPL-Predictor',
+      id: 9,
+      name: 'Black Hole Simulator',
+      description: 'C++ simulator of particle orbits around a black hole using numerical methods, with 2D/3D visualization of trajectories.',
+      category: 'Physics & Simulation',
+      tags: ['C++', 'numerical-methods', 'astrophysics', 'simulation', 'visualization'],
+      github: 'https://github.com/JobinJohn24/Black-Hole-Simulator',
+      demo: null,
+      featured: true,
+    },
+
+    // ---------- Core CS & Foundations ----------
+    {
+      id: 10,
+      name: 'Data Structures & Algorithms',
+      description: 'Implementation of classic data structures and algorithms in C++ with a focus on performance and clean abstractions.',
+      category: 'Core CS & Foundations',
+      tags: ['C++', 'data-structures', 'algorithms', 'cs-fundamentals'],
+      github: 'https://github.com/JobinJohn24/Data_Structures_and_Algorithms',
       demo: null,
       featured: false,
     },
   ]
 
   const filteredProjects =
-    activeCategory === 'All' ? projects : projects.filter((project) => project.category === activeCategory)
+    activeCategory === 'All' ? projectsData : projectsData.filter((project) => project.category === activeCategory)
 
-  const featuredProjects = projects.filter((project) => project.featured)
+  const featuredProjects = projectsData.filter((project) => project.featured)
 
   return (
     <section id="projects" ref={sectionRef} className="relative py-20 bg-gradient-to-b from-dark-surface to-dark-bg">
