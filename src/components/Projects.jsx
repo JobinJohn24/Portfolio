@@ -44,8 +44,8 @@ const Projects = () => {
     description:
       'Complete De Bruijn graph genome assembly pipeline in R for reconstructing genomes from short-read data.',
     category: 'Bioinformatics & Genomics',
-    tags: ['R', 'bioinformatics', 'graph-theory', 'genome-assembly', 'sequence-analysis', 'k-mers', 'FASTA'],
     github: 'https://github.com/JobinJohn24/DeBruijn_Genome_Asembly',
+    tags: ['R', 'bioinformatics', 'graph-theory', 'genome-assembly', 'sequence-analysis', 'k-mers', 'FASTA'],
     demo: null,
     featured: true,
   },
@@ -55,7 +55,7 @@ const Projects = () => {
     description:
       'Statistical comparison and visualization of GC content across species using ANOVA, t-tests, and post-hoc analysis.',
     category: 'Bioinformatics & Genomics',
-    tags: ['R', 'bioinformatics', 'genomics', 'ma-seq', 'computational-biology', 'sequence-analysis', 'k-mers'],
+    tags: ['Python', 'bioinformatics', 'genomics', 'ma-seq', 'computational-biology', 'sequence-analysis', 'k-mers'],
     github: 'https://github.com/JobinJohn24/Cross-Species-GC-Content',
     demo: null,
     featured: true,
@@ -101,7 +101,7 @@ const Projects = () => {
     description:
       'Generative modeling pipeline that creates realistic synthetic patient datasets for privacy-preserving drug development.',
     category: 'Clinical & Health Data Science',
-    tags: ['Python', 'bioinformatics', 'synthetic-data', 'drug-discovery', 'clinical-trials', 'Jupyter'],
+    tags: ['R', 'bioinformatics', 'synthetic-data', 'drug-discovery', 'clinical-trials', 'Jupyter'],
     github: 'https://github.com/JobinJohn24/Synthetic-Patient-Generator',
     demo: null,
     featured: true,
