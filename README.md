@@ -270,7 +270,7 @@ Jobin John
 - Email: tuh20214@temple.edu
 - Phone: 215-485-1630
 - LinkedIn: [linkedin.com/in/jobinjohn](https://www.linkedin.com/in/jobinjohn)
-- GitHub: [github.com/<USERNAME>](https://github.com/<USERNAME>)
+- GitHub: [github.com/<USERNAME>](https://github.com/JobinJohn24)
 
 ---
 
