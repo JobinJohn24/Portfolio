@@ -75,7 +75,7 @@ const Projects = () => {
     id: 4,
     name: 'Bacterial Growth Simulation',
     description:
-      'R-based ODE model simulating bacterial growth under antibiotic exposure with parameter fitting and dosing optimization.',
+      'Pharmacodynamics simulator modeling bacterial growth and antibiotic suppression using live ODE (RK4) solving.',
     category: 'Bioinformatics & Genomics',
     tags: ['R', 'computational-biology', 'biostatistics', 'ode-model', 'bacterial-growth', 'microbial-dynamics'],
     github: 'https://github.com/JobinJohn24/Bacterial_Growth_Simulation',
