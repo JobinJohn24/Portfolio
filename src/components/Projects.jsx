@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { FaGithub, FaExternalLinkAlt, FaStar } from 'react-icons/fa'
 
 // 1. Define the username once here
-const GITHUB_USERNAME = 'YOUR_GITHUB_USERNAME';
+const GITHUB_USERNAME = 'JobinJohn24';
 
 const Projects = () => {
   const [isVisible, setIsVisible] = useState(false)
