@@ -299,9 +299,7 @@ const Projects = () => {
 
         {/* Note about GitHub username */}
         <div className={`mt-12 text-center ${isVisible ? 'animate-fade-in delay-400' : 'opacity-0'}`}>
-          <p className="text-gray-500 text-sm">
-            Note: Replace <code className="text-primary-cyan">&lt;USERNAME&gt;</code> in project links with your actual
-            GitHub username
+          <p className="text-gray-500 text-sm"
           </p>
         </div>
       </div>
