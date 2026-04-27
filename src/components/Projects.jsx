@@ -296,15 +296,6 @@ const Projects = () => {
             <p className="text-gray-400 text-lg">No projects found in this category yet. Check back soon!</p>
           </div>
         )}
-
-        {/* Note about GitHub username */}
-        <div className={`mt-12 text-center ${isVisible ? 'animate-fade-in delay-400' : 'opacity-0'}`}>
-          <p className="text-gray-500 text-sm"
-          </p>
-        </div>
-      </div>
-    </section>
-  )
 }
 
 export default Projects
