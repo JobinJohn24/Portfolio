@@ -123,5 +123,6 @@ const Projects = () => {
       featured: false,
     },
   ];
+}
 
   // ... (keep your existing filteredProjects, featuredProjects, and return UI logic exactly as is) ...
