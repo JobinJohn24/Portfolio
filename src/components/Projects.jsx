@@ -1,17 +1,31 @@
-import { useEffect, useRef, useState } from 'react'
-import { FaGithub, FaExternalLinkAlt, FaStar } from 'react-icons/fa'
+// src/components/Projects.jsx
+import { useEffect, useRef, useState } from 'react';
+import { FaGithub, FaExternalLinkAlt, FaStar } from 'react-icons/fa';
 
 // 1. Define the username once here
 const GITHUB_USERNAME = 'JobinJohn24';
 
 const Projects = () => {
-  const [isVisible, setIsVisible] = useState(false)
-  const [activeCategory, setActiveCategory] = useState('All')
-  const sectionRef = useRef(null)
+  const [isVisible, setIsVisible] = useState(false);
+  const [activeCategory, setActiveCategory] = useState('All');
+  const sectionRef = useRef(null);
 
-  // ... (keep your existing useEffect and categories array) ...
+  // Rebuilt useEffect for scroll visibility (keeps it from breaking)
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.1 }
+    );
+    
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
 
-  // 2. Update the github URLs to use template literals
+  // 2. Updated data with template literals
   const projectsData = [
     // ---------- Bioinformatics & Genomics ----------
     {
@@ -123,5 +137,77 @@ const Projects = () => {
       featured: false,
     },
   ];
-}
 
+  // Rebuilt categories and filter logic
+  const categories = ['All', ...new Set(projectsData.map(item => item.category))];
+  const filteredProjects = activeCategory === 'All' 
+    ? projectsData 
+    : projectsData.filter(project => project.category === activeCategory);
+
+  // The crucial Return block missing from the snippet
+  return (
+    <section id="projects" ref={sectionRef} className="py-20">
+      <div className="container mx-auto px-6">
+        <h2 className="text-3xl font-bold mb-8 text-center">My Projects</h2>
+        
+        {/* Category Filters */}
+        <div className="flex flex-wrap justify-center gap-4 mb-12">
+          {categories.map(category => (
+            <button
+              key={category}
+              onClick={() => setActiveCategory(category)}
+              className={`px-4 py-2 rounded-full transition-colors ${
+                activeCategory === category 
+                  ? 'bg-blue-600 text-white' 
+                  : 'bg-gray-200 text-gray-800 hover:bg-gray-300'
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
+        {/* Project Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredProjects.map((project) => (
+            <div key={project.id} className="bg-white rounded-lg shadow-lg overflow-hidden border border-gray-100 p-6 flex flex-col h-full">
+              <div className="flex-grow">
+                <h3 className="text-xl font-bold mb-2">{project.name}</h3>
+                <p className="text-sm text-blue-600 mb-4">{project.category}</p>
+                <p className="text-gray-600 mb-6">{project.description}</p>
+                
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {project.tags.map(tag => (
+                    <span key={tag} className="bg-gray-100 text-gray-600 text-xs px-2 py-1 rounded">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              
+              <div className="flex items-center gap-4 mt-auto pt-4 border-t border-gray-100">
+                {project.github && (
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="flex items-center text-gray-600 hover:text-black">
+                    <FaGithub className="mr-2" /> Code
+                  </a>
+                )}
+                {project.demo && (
+                  <a href={project.demo} target="_blank" rel="noopener noreferrer" className="flex items-center text-blue-600 hover:text-blue-800">
+                    <FaExternalLinkAlt className="mr-2" /> Live Demo
+                  </a>
+                )}
+                {project.featured && (
+                  <span className="ml-auto flex items-center text-yellow-500 text-sm">
+                    <FaStar className="mr-1" /> Featured
+                  </span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Projects;
