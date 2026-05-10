@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
 import { FaEnvelope, FaLinkedin, FaGithub, FaPhone, FaPaperPlane } from 'react-icons/fa'
+import emailjs from '@emailjs/browser'
 
 const Contact = () => {
   const [isVisible, setIsVisible] = useState(false)
+  const [isSending, setIsSending] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -39,30 +41,50 @@ const Contact = () => {
     })
   }
 
-  const handleSubmit = (e) => {
+  // ─── FILL IN YOUR EMAILJS CREDENTIALS BELOW ───────────────────────────────
+  const SERVICE_ID  = 'service_amsnq6o'   // ← Email Services → your service
+  const TEMPLATE_ID = 'g1xua8s'  // ← Email Templates → your template
+  const PUBLIC_KEY  = 'mdDU8maTTWP6l6SqI'    // ← Account → General → API Keys
+  // ──────────────────────────────────────────────────────────────────────────
+
+  const handleSubmit = async (e) => {
     e.preventDefault()
 
-    // Basic validation
     if (!formData.name || !formData.email || !formData.message) {
       setFormStatus('Please fill in all fields.')
       return
     }
 
-    // Email validation
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
     if (!emailRegex.test(formData.email)) {
       setFormStatus('Please enter a valid email address.')
       return
     }
 
-    // Success message (frontend only - hook up backend later)
-    setFormStatus('Message received! I will get back to you soon.')
-    setFormData({ name: '', email: '', message: '' })
+    setIsSending(true)
 
-    // Clear status after 5 seconds
-    setTimeout(() => {
-      setFormStatus('')
-    }, 5000)
+    try {
+      await emailjs.send(
+        SERVICE_ID,
+        TEMPLATE_ID,
+        {
+          name: formData.name,
+          email: formData.email,
+          message: formData.message,
+        },
+        PUBLIC_KEY
+      )
+
+      setFormStatus('Message received! I will get back to you soon.')
+      setFormData({ name: '', email: '', message: '' })
+    } catch (error) {
+      setFormStatus('Something went wrong. Please email me directly.')
+      console.error('EmailJS error:', error)
+    } finally {
+      setIsSending(false)
+    }
+
+    setTimeout(() => setFormStatus(''), 5000)
   }
 
   const contactInfo = [
@@ -115,7 +137,7 @@ const Contact = () => {
             {/* Contact methods */}
             <div className="space-y-4">
               {contactInfo.map((info, index) => (
-                <a
+                
                   key={index}
                   href={info.link}
                   target={info.link.startsWith('http') ? '_blank' : '_self'}
@@ -198,9 +220,13 @@ const Contact = () => {
                 />
               </div>
 
-              <button type="submit" className="btn-primary w-full flex items-center justify-center space-x-2">
+              <button
+                type="submit"
+                disabled={isSending}
+                className="btn-primary w-full flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed"
+              >
                 <FaPaperPlane />
-                <span>Send Message</span>
+                <span>{isSending ? 'Sending...' : 'Send Message'}</span>
               </button>
 
               {formStatus && (
