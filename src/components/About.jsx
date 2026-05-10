@@ -64,9 +64,9 @@ const About = () => {
             <p className="text-gray-300 text-lg leading-relaxed">
               I'm a Data Science student at{' '}
               <span className="text-primary-cyan font-semibold">Temple University</span>, specializing in{' '}
-              <span className="text-primary-teal font-semibold">Bioinformatics and Genomics</span>. With an A.A.S. in
-              Biotechnology from Bucks County Community College, I bring a unique perspective that bridges wet-lab
-              experience with computational expertise.
+              <span className="text-primary-teal font-semibold">Bioinformatics and Genomics</span>. With an Associate of Applied Sciences in
+              Biotechnology from Bucks County Community College. I bring a unique perspective that bridges wet-lab
+              experience with dry-lab experience.
             </p>
 
             <p className="text-gray-300 text-lg leading-relaxed">
