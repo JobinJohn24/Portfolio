@@ -12,6 +12,7 @@ import {
 
 const Resume = () => {
   const [isVisible, setIsVisible] = useState(false)
+  const [showResumeOptions, setShowResumeOptions] = useState(false)
   const sectionRef = useRef(null)
 
   useEffect(() => {
@@ -123,16 +124,40 @@ const Resume = () => {
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <h2 className={`section-heading ${isVisible ? 'animate-fade-in' : 'opacity-0'}`}>Resume</h2>
 
-        {/* Download Button */}
-        <div className={`text-center mb-12 ${isVisible ? 'animate-fade-in delay-100' : 'opacity-0'}`}>
-          <a
-            href="/Jobin_Resume_v2_Hyperlinks.pdf"
-            download
+        {/* Download Button with Options */}
+        <div className={`text-center mb-12 relative ${isVisible ? 'animate-fade-in delay-100' : 'opacity-0'}`}>
+          <button
+            onClick={() => setShowResumeOptions(!showResumeOptions)}
             className="btn-primary inline-flex items-center space-x-2"
           >
             <FaDownload />
             <span>Download PDF Resume</span>
-          </a>
+          </button>
+
+          {showResumeOptions && (
+            <div className="absolute left-1/2 transform -translate-x-1/2 mt-2 w-56 rounded-lg shadow-xl bg-dark-elevated border border-gray-700 z-30 overflow-hidden">
+              <div className="py-1">
+                <a
+                  href="/Jobin_Resume_v2_Hyperlinks.pdf"
+                  download
+                  className="block px-4 py-3 text-sm text-gray-300 hover:bg-dark-surface hover:text-primary-cyan transition-colors duration-200 text-left border-b border-gray-700 last:border-b-0"
+                  onClick={() => setShowResumeOptions(false)}
+                >
+                  <div className="font-bold">v1: Hyperlinks</div>
+                  <div className="text-xs text-gray-500">Interactive links included</div>
+                </a>
+                <a
+                  href="/Jobin_Resume_v2_Raw_URL.pdf"
+                  download
+                  className="block px-4 py-3 text-sm text-gray-300 hover:bg-dark-surface hover:text-primary-cyan transition-colors duration-200 text-left"
+                  onClick={() => setShowResumeOptions(false)}
+                >
+                  <div className="font-bold">v2: Raw & URL</div>
+                  <div className="text-xs text-gray-500">Full URLs printed out</div>
+                </a>
+              </div>
+            </div>
+          )}
         </div>
 
         {/* Education Section */}
