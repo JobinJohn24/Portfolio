@@ -42,9 +42,9 @@ const Contact = () => {
   }
 
   // ─── FILL IN YOUR EMAILJS CREDENTIALS BELOW ───────────────────────────────
-  const SERVICE_ID  = 'service_amsnq6o'   // ← Email Services → your service
-  const TEMPLATE_ID = 'g1xua8s'  // ← Email Templates → your template
-  const PUBLIC_KEY  = 'mdDU8maTTWP6l6SqI'    // ← Account → General → API Keys
+  const SERVICE_ID = 'service_amsnq6o'   // ← Email Services → your service
+  const TEMPLATE_ID = 'template_hg7dk4o'  // ← Email Templates → your template
+  const PUBLIC_KEY = 'mdDU8maTTWP6l6SqI'    // ← Account → General → API Keys
   // ──────────────────────────────────────────────────────────────────────────
 
   const handleSubmit = async (e) => {
@@ -137,7 +137,7 @@ const Contact = () => {
             {/* Contact methods */}
             <div className="space-y-4">
               {contactInfo.map((info, index) => (
-                
+                <a
                   key={index}
                   href={info.link}
                   target={info.link.startsWith('http') ? '_blank' : '_self'}
@@ -231,11 +231,10 @@ const Contact = () => {
 
               {formStatus && (
                 <div
-                  className={`text-center p-3 rounded-lg ${
-                    formStatus.includes('received')
+                  className={`text-center p-3 rounded-lg ${formStatus.includes('received')
                       ? 'bg-green-500/20 text-green-400 border border-green-500/50'
                       : 'bg-red-500/20 text-red-400 border border-red-500/50'
-                  }`}
+                    }`}
                 >
                   {formStatus}
                 </div>
