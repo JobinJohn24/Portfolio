@@ -5,6 +5,7 @@ import emailjs from '@emailjs/browser'
 const Contact = () => {
   const [isVisible, setIsVisible] = useState(false)
   const [isSending, setIsSending] = useState(false)
+  const [isModalOpen, setIsModalOpen] = useState(false)
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -91,8 +92,9 @@ const Contact = () => {
     {
       icon: <FaEnvelope className="text-primary-cyan" size={24} />,
       label: 'Email',
-      value: 'tuh20214@temple.edu',
-      link: 'mailto:tuh20214@temple.edu',
+      value: 'johnjohn8294@gmail.com',
+      link: '#',
+      action: 'modal',
     },
     {
       icon: <FaPhone className="text-primary-teal" size={24} />,
@@ -142,7 +144,13 @@ const Contact = () => {
                   href={info.link}
                   target={info.link.startsWith('http') ? '_blank' : '_self'}
                   rel={info.link.startsWith('http') ? 'noopener noreferrer' : ''}
-                  className="card flex items-center space-x-4 hover:scale-105 transition-transform duration-300"
+                  className="card flex items-center space-x-4 hover:scale-105 transition-transform duration-300 cursor-pointer"
+                  onClick={(e) => {
+                    if (info.action === 'modal') {
+                      e.preventDefault();
+                      setIsModalOpen(true);
+                    }
+                  }}
                 >
                   <div className="flex-shrink-0">{info.icon}</div>
                   <div>
@@ -232,8 +240,8 @@ const Contact = () => {
               {formStatus && (
                 <div
                   className={`text-center p-3 rounded-lg ${formStatus.includes('received')
-                      ? 'bg-green-500/20 text-green-400 border border-green-500/50'
-                      : 'bg-red-500/20 text-red-400 border border-red-500/50'
+                    ? 'bg-green-500/20 text-green-400 border border-green-500/50'
+                    : 'bg-red-500/20 text-red-400 border border-red-500/50'
                     }`}
                 >
                   {formStatus}
@@ -243,6 +251,44 @@ const Contact = () => {
           </div>
         </div>
       </div>
+
+      {/* Email Modal */}
+      {isModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-fade-in">
+          <div className="relative w-full max-w-lg bg-dark-surface border border-gray-700 rounded-xl p-8 shadow-2xl">
+            <button
+              onClick={() => setIsModalOpen(false)}
+              className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors text-xl"
+            >
+              ✕
+            </button>
+            <h3 className="text-2xl font-bold text-white mb-6">Send Me a Message</h3>
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div>
+                <label htmlFor="modal-name" className="block text-sm font-medium text-gray-300 mb-2">Your Name</label>
+                <input type="text" id="modal-name" name="name" value={formData.name} onChange={handleChange} className="w-full px-4 py-3 bg-dark-bg border border-gray-700 rounded-lg text-white focus:outline-none focus:border-primary-cyan focus:ring-2 focus:ring-primary-cyan/20 transition-all duration-300" placeholder="John Doe" required />
+              </div>
+              <div>
+                <label htmlFor="modal-email" className="block text-sm font-medium text-gray-300 mb-2">Your Email</label>
+                <input type="email" id="modal-email" name="email" value={formData.email} onChange={handleChange} className="w-full px-4 py-3 bg-dark-bg border border-gray-700 rounded-lg text-white focus:outline-none focus:border-primary-cyan focus:ring-2 focus:ring-primary-cyan/20 transition-all duration-300" placeholder="john@example.com" required />
+              </div>
+              <div>
+                <label htmlFor="modal-message" className="block text-sm font-medium text-gray-300 mb-2">Your Message</label>
+                <textarea id="modal-message" name="message" value={formData.message} onChange={handleChange} rows="5" className="w-full px-4 py-3 bg-dark-bg border border-gray-700 rounded-lg text-white focus:outline-none focus:border-primary-cyan focus:ring-2 focus:ring-primary-cyan/20 transition-all duration-300 resize-none" placeholder="Tell me about your project or inquiry..." required />
+              </div>
+              <button type="submit" disabled={isSending} className="btn-primary w-full flex items-center justify-center space-x-2 disabled:opacity-50 disabled:cursor-not-allowed">
+                <FaPaperPlane />
+                <span>{isSending ? 'Sending...' : 'Send Message'}</span>
+              </button>
+              {formStatus && (
+                <div className={`text-center p-3 rounded-lg ${formStatus.includes('received') ? 'bg-green-500/20 text-green-400 border border-green-500/50' : 'bg-red-500/20 text-red-400 border border-red-500/50'}`}>
+                  {formStatus}
+                </div>
+              )}
+            </form>
+          </div>
+        </div>
+      )}
     </section>
   )
 }
