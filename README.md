@@ -202,37 +202,6 @@ const categories = [
 
 Then assign projects to these categories using the `category` field.
 
-## Project Structure
-
-```
-Portfolio/
-├── public/
-│   ├── portfolio_logo.jpeg          # Logo file
-│   ├── portfolio_background.jpeg    # Background image
-│   └── Jobin's Resume (3) (1).pdf   # Resume PDF
-├── src/
-│   ├── components/
-│   │   ├── Navbar.jsx               # Navigation bar
-│   │   ├── Hero.jsx                 # Hero section
-│   │   ├── About.jsx                # About section
-│   │   ├── Resume.jsx               # Resume section
-│   │   ├── Projects.jsx             # Projects showcase
-│   │   ├── Skills.jsx               # Skills display
-│   │   ├── Contact.jsx              # Contact form
-│   │   └── Footer.jsx               # Footer
-│   ├── App.jsx                      # Main app component
-│   ├── main.jsx                     # React entry point
-│   └── index.css                    # Global styles & Tailwind
-├── index.html                       # HTML entry point
-├── tailwind.config.js               # Tailwind configuration
-├── vite.config.js                   # Vite configuration
-├── postcss.config.js                # PostCSS configuration
-├── package.json                     # Dependencies & scripts
-└── README.md                        # This file
-```
-
-## Deployment
-
 ### Vercel
 
 1. Install Vercel CLI: `npm i -g vercel`
