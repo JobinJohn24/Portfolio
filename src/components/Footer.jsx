@@ -16,12 +16,7 @@ const Footer = () => {
           {/* Logo */}
           <img src="/portfolio_logo.jpeg" alt="Jobin John Logo" className="h-16 w-16 object-contain opacity-80" />
 
-          {/* Copyright */}
-          <p className="text-gray-400 text-center flex items-center space-x-2">
-            <span>© {currentYear} Jobin John. Built with</span>
-            <FaHeart className="text-red-500 animate-pulse" />
-            <span>using React & Tailwind CSS</span>
-          </p>
+          {/* Removed Copyright */}
 
           {/* Tagline */}
           <div className="flex items-center space-x-3 text-gray-500 text-sm">
