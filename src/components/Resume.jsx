@@ -79,17 +79,6 @@ const Resume = () => {
 
   const resumeProjects = [
     {
-      name: 'Genomic Composition Analysis',
-      tech: 'Python, Biopython, Github, Jupyter lab',
-      link: '#',
-      points: [
-        'Conducted comparative analysis of GC content in pathogenic vs. non-pathogenic E. coli strains to investigate potential correlations with virulence traits',
-        'Built automated pipelines for sequence parsing and GC content computation using Python, Biopython, and custom CLI tools; structured the workflow in JupyterLab',
-        'Performed statistical analysis with Pandas and NumPy; visualized insights through Matplotlib and Seaborn for clear data communication',
-        'Ensured version control and project reproducibility using Git and GitHub, enabling seamless open-source collaboration',
-      ],
-    },
-    {
       name: 'Stroke Prediction Model',
       tech: 'Python, scikit-learn, XGBoost, Github, Jupyter lab',
       link: '#',
@@ -100,12 +89,32 @@ const Resume = () => {
         'Conducted model performance using ROC AUC, Precision-Recall AUC, confusion matrix, and calibration curves (i.e. Brier score)',
       ],
     },
+    {
+      name: 'Synthetic Patient Generator',
+      tech: 'Python, Jupyter Notebook, Pandas, Generative Models',
+      link: '#',
+      points: [
+        'Developed a generative modeling pipeline to create realistic synthetic patient datasets for privacy-preserving drug development',
+        'Implemented algorithms to mimic clinical trial data while maintaining statistical validity and patient privacy',
+        'Leveraged Python and Jupyter Notebooks for data preprocessing, exploratory data analysis, and model evaluation',
+      ],
+    },
+    {
+      name: 'DNA Risk Classification',
+      tech: 'Python, Bioinformatics, Sequence Analysis',
+      link: '#',
+      points: [
+        'Built a bioinformatics pipeline integrating multiple structural and biological metrics to classify DNA sequences by risk',
+        'Processed FASTA files and applied custom algorithms to extract complex sequence features for analysis',
+        'Evaluated risk-scoring models to identify potentially hazardous genomic variants and structural anomalies',
+      ],
+    },
   ]
 
   const skills = {
-    languages: ['Java', 'Python', 'R', 'SQL', 'Bash/Shell Scripting'],
-    frameworks: ['Biopython', 'Scikit-bio', 'Scikit-learn', 'Bioconductor', 'ETE Toolkit'],
-    tools: ['Git', 'Github', 'Jupyter notebook', 'Command Line Interface', 'Docker', 'VS Code'],
+    languages: ['Java', 'Python', 'R', 'SQL', 'Bash/Shell Scripting', 'C++', 'JavaScript'],
+    frameworks: ['Biopython', 'Scikit-bio', 'Scikit-learn', 'Bioconductor', 'ETE Toolkit', 'TensorFlow', 'PyTorch', 'FastAPI', 'Flask', 'Streamlit', 'Azure ML'],
+    tools: ['Git', 'Github', 'Jupyter notebook', 'CLI', 'Docker', 'VS Code', 'Claude API', 'OpenAI API', 'Gemini API', 'LangChain', 'HuggingFace', 'Microsoft Copilot', 'Azure OpenAI', 'Power BI', 'Azure Data Studio'],
     libraries: ['Pandas', 'NumPy', 'Matplotlib', 'Statsmodels', 'BLAST/Clustral Omega', 'NBCI Entrez/E-utilities API'],
   }
 
