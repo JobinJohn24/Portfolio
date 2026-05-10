@@ -117,7 +117,7 @@ const Resume = () => {
         {/* Download Button */}
         <div className={`text-center mb-12 ${isVisible ? 'animate-fade-in delay-100' : 'opacity-0'}`}>
           <a
-            href="/Jobin's Resume (3) (1).pdf"
+            href="/Jobin_Resume_v2_Hyperlinks.pdf"
             download
             className="btn-primary inline-flex items-center space-x-2"
           >
