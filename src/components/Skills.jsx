@@ -10,8 +10,11 @@ import {
   FaDocker,
   FaCode,
   FaLaptopCode,
+  FaMicrosoft,
+  FaCloud,
+  FaChartBar,
 } from 'react-icons/fa'
-import { SiJupyter } from 'react-icons/si'
+import { SiJupyter, SiCplusplus, SiJavascript, SiAnthropic, SiOpenai, SiGooglegemini, SiLangchain, SiHuggingface } from 'react-icons/si'
 
 const Skills = () => {
   const [isVisible, setIsVisible] = useState(false)
@@ -48,6 +51,8 @@ const Skills = () => {
         { name: 'R', icon: <FaRProject />, color: 'text-blue-500' },
         { name: 'SQL', icon: <FaDatabase />, color: 'text-orange-400' },
         { name: 'Bash/Shell', icon: <FaTerminal />, color: 'text-green-400' },
+        { name: 'C++', icon: <SiCplusplus />, color: 'text-blue-500' },
+        { name: 'JavaScript', icon: <SiJavascript />, color: 'text-yellow-400' },
       ],
     },
     {
@@ -63,6 +68,12 @@ const Skills = () => {
         { name: 'NumPy', icon: null, color: 'text-blue-500' },
         { name: 'Matplotlib', icon: null, color: 'text-orange-400' },
         { name: 'Statsmodels', icon: null, color: 'text-green-400' },
+        { name: 'TensorFlow', icon: null, color: 'text-orange-500' },
+        { name: 'PyTorch', icon: null, color: 'text-red-500' },
+        { name: 'FastAPI', icon: null, color: 'text-teal-400' },
+        { name: 'Flask', icon: null, color: 'text-gray-300' },
+        { name: 'Streamlit', icon: null, color: 'text-red-400' },
+        { name: 'Azure ML', icon: null, color: 'text-blue-400' },
       ],
     },
     {
@@ -75,6 +86,15 @@ const Skills = () => {
         { name: 'CLI', icon: <FaTerminal />, color: 'text-green-400' },
         { name: 'Docker', icon: <FaDocker />, color: 'text-blue-400' },
         { name: 'VS Code', icon: <FaLaptopCode />, color: 'text-blue-500' },
+        { name: 'Claude API', icon: <SiAnthropic />, color: 'text-orange-400' },
+        { name: 'OpenAI API', icon: <SiOpenai />, color: 'text-teal-500' },
+        { name: 'Gemini API', icon: <SiGooglegemini />, color: 'text-blue-400' },
+        { name: 'LangChain', icon: <SiLangchain />, color: 'text-green-500' },
+        { name: 'HuggingFace', icon: <SiHuggingface />, color: 'text-yellow-400' },
+        { name: 'Microsoft Copilot', icon: <FaMicrosoft />, color: 'text-blue-300' },
+        { name: 'Azure OpenAI', icon: <FaCloud />, color: 'text-blue-500' },
+        { name: 'Power BI', icon: <FaChartBar />, color: 'text-yellow-500' },
+        { name: 'Azure Data Studio', icon: <FaDatabase />, color: 'text-blue-600' },
       ],
     },
     {
