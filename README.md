@@ -229,17 +229,7 @@ Then assign projects to these categories using the `category` field.
 - Safari (latest)
 - Edge (latest)
 
-## License
 
-MIT License - feel free to use this template for your own portfolio!
-
-## Contact
-
-Jobin John
-- Email: tuh20214@temple.edu
-- Phone: 215-485-1630
-- LinkedIn: [linkedin.com/in/jobinjohn](https://www.linkedin.com/in/jobinjohn)
-- GitHub: [github.com/<USERNAME>](https://github.com/<USERNAME>)
 
 ---
 
