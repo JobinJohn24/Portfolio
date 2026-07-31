@@ -1,187 +1,69 @@
-# Dark Portfolio Landing Page
+# Dark Portfolio
 
-A single-page, dark-themed developer portfolio built with pure HTML, CSS, and vanilla JavaScript.
+Single-page dark portfolio in plain HTML, CSS, and JavaScript. No build step — open `index.html` in a browser to see it.
 
-## Features
+Everything you'd want to change is marked with an `EDIT:` comment in the source. Search the files for `EDIT` and you'll find each spot.
 
-- 🎨 Dark theme with sophisticated color palette
-- 📱 Fully responsive (mobile-first design)
-- ✨ Subtle scroll animations
-- 🚀 Zero dependencies, lightweight and fast
-- ♿ Accessible navigation and semantic HTML
+## Where things live
 
-## Color Palette
+| What you want to change | File | Look for |
+|---|---|---|
+| Your name, nav links, GitHub URL | `index.html` | the `HEADER` block |
+| Greeting and big hero title | `index.html` | the `HERO` block |
+| Your photo | `index.html` | `EDIT: YOUR PHOTO` |
+| About paragraph, skill columns | `index.html` | the `ABOUT + SKILLS` block |
+| Projects | `index.html` | the `WORK` block |
+| Contact heading and form target | `index.html` | the `CONTACT` block |
+| Footer social links | `index.html` | the `FOOTER` block |
+| Colors and fonts | `style.css` | `EDIT: COLORS & FONTS` at the top |
 
-- **Background**: `#0c0c0c` (near-black)
-- **Primary Accent**: `#93A8C9` (soft periwinkle blue)
-- **Portrait Frame**: `#7C93B5` (muted slate blue)
-- **Body Text**: `#9A9A9A` (mid gray)
-- **Nav Links**: `#D9D9D9` (light gray)
-- **White Text**: `#FFFFFF`
+## Adding your photo
 
-## Quick Start
+1. Put your photo in this folder named `portrait.jpg` (at least 640×800px, chest-up works best).
+2. In `index.html`, find the `EDIT: YOUR PHOTO` comment.
+3. Delete the `<div class="portrait-placeholder">…</div>` block and uncomment the `<img>` line directly above it.
 
-1. Open `index.html` in your browser
-2. Customize the content (see below)
-3. Deploy to any static hosting service (Netlify, Vercel, GitHub Pages, etc.)
+If the crop looks wrong, change `object-position: center bottom` on `.portrait-image` in `style.css` to `center top` or `center center`.
 
-## Customization Guide
+## Adding a project
 
-### 1. Personal Information
+In the `WORK` section of `index.html`, copy a whole `<article class="project-card">` block and paste it after the last one. In your copy, change the link URL, the project title, and the tech tags. For a screenshot, save an image in this folder and replace the `<div class="thumb-placeholder">` with `<img src="your-screenshot.jpg" alt="Project name">`.
 
-**In `index.html`:**
+The grid is two columns on desktop and one on mobile; extra cards wrap automatically.
 
-- **Line 6**: Update the `<title>` tag with your name and role
-- **Line 20**: Change `YourNameHere` to your actual name/brand
-- **Line 22-24**: Update navigation links if needed
-- **Line 26**: Replace GitHub URL with your profile
-- **Line 41**: Replace `[Your Name]` with your name
-- **Line 42**: Update role (e.g., "Front-End Developer", "Data Scientist", etc.)
+## Making the contact form send email
 
-### 2. Portrait Image
+The form posts to [Formspree](https://formspree.io), which is free for low volume and needs no backend.
 
-**Replace the placeholder SVG with your photo:**
+1. Sign up at formspree.io and create a form.
+2. Copy the form ID from the endpoint they give you (the part after `/f/`).
+3. In `index.html`, replace `YOUR_FORM_ID` in the form's `action` attribute.
 
-In `index.html`, replace lines 48-56 (the `.portrait-placeholder` div) with:
+Until you do that, submitting shows a reminder message rather than silently failing.
 
-```html
-<img src="your-portrait.jpg" alt="Your Name" class="portrait-image">
-```
+## Changing colors
 
-Then add this CSS to `style.css` (around line 190):
+All colors are CSS variables at the top of `style.css`. Change one hex value and it updates everywhere it's used:
 
 ```css
-.portrait-image {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center bottom;
-}
+--bg-dark: #0c0c0c;        /* page background */
+--accent-blue: #93A8C9;    /* section headings, hero title */
+--portrait-bg: #7C93B5;    /* photo card background */
+--text-gray: #9A9A9A;      /* body paragraphs */
+--white: #FFFFFF;          /* name, skill headings */
 ```
 
-**Tips for the portrait:**
-- Use a high-quality image (at least 640x800px)
-- Crop to show from chest up
-- Dramatic lighting works well with the dark theme
-- Consider using an illustrated/artistic version for uniqueness
+## Previewing your changes
 
-### 3. About Section
+Open `index.html` in a browser and refresh after each save. If a change doesn't appear, hard-refresh with `Cmd+Shift+R`.
 
-**In `index.html` (lines 69-70):**
+For a local server (needed if you later add anything that fetches files):
 
-Replace the placeholder bio with your own 2-3 sentence introduction. Keep it conversational and highlight:
-- Your expertise/specialization
-- What drives you
-- Your unique value proposition
-
-### 4. Skills Section
-
-**In `index.html` (lines 77-89):**
-
-Update the three skill columns:
-- Change skill names (e.g., "Front-End", "Python", "Design")
-- Update experience levels
-- Consider your top 3 areas of expertise
-
-### 5. Contact Link
-
-The "Contact Me" button currently scrolls to top. To make it functional:
-
-**Option A: Link to email**
-```html
-<a href="mailto:your.email@example.com" class="cta-link">Contact Me</a>
-```
-
-**Option B: Link to contact form**
-```html
-<a href="#contact-form" class="cta-link">Contact Me</a>
-```
-Then add a contact form section below the skills.
-
-## Deployment
-
-### GitHub Pages
-1. Create a new repository
-2. Upload these files
-3. Go to Settings > Pages
-4. Select branch and save
-5. Your site will be live at `https://yourusername.github.io/repo-name`
-
-### Netlify
-1. Drag and drop the `dark-portfolio` folder into Netlify
-2. Your site is live instantly
-
-### Vercel
 ```bash
-npm install -g vercel
-cd dark-portfolio
-vercel
+python3 -m http.server 8000
+# then open http://localhost:8000
 ```
 
-## Browser Support
+## Publishing
 
-- Chrome/Edge (latest)
-- Firefox (latest)
-- Safari 12+
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## File Structure
-
-```
-dark-portfolio/
-├── index.html      # Main HTML structure
-├── style.css       # All styles and responsive design
-├── script.js       # Interactive features and animations
-└── README.md       # This file
-```
-
-## Customization Tips
-
-### Change Color Scheme
-
-Edit CSS variables in `style.css` (lines 10-17):
-
-```css
-:root {
-    --bg-dark: #0c0c0c;           /* Background color */
-    --accent-blue: #93A8C9;       /* Primary accent */
-    --portrait-bg: #7C93B5;       /* Portrait card background */
-    --text-gray: #9A9A9A;         /* Body text */
-    --nav-gray: #D9D9D9;          /* Navigation links */
-    --white: #FFFFFF;             /* Headings and highlights */
-}
-```
-
-### Add More Sections
-
-To add a projects or work section:
-
-1. Add a new section in `index.html` between about and skills
-2. Style it in `style.css`
-3. Add to navigation links
-4. Use the IntersectionObserver pattern for scroll animations
-
-### Modify Fonts
-
-Change Google Fonts in `index.html` (line 11) and update variables in `style.css`:
-
-```css
---font-heading: 'Your-Heading-Font', sans-serif;
---font-body: 'Your-Body-Font', sans-serif;
-```
-
-## Performance
-
-- ✅ No external dependencies
-- ✅ Minimal HTTP requests
-- ✅ Optimized animations (GPU-accelerated)
-- ✅ Lazy-loading ready
-- ✅ ~10KB total (before images)
-
-## License
-
-Free to use for personal and commercial projects. No attribution required.
-
-## Credits
-
-Built following modern web standards with attention to accessibility, performance, and user experience.
+See [DEPLOY.md](DEPLOY.md). Short version: push to `main` and the GitHub Actions workflow deploys this folder automatically, once GitHub Pages is set to "GitHub Actions" as its source.

@@ -1,106 +1,80 @@
-// Mobile Menu Toggle
-const mobileMenuToggle = document.querySelector('.mobile-menu-toggle');
-const navLinks = document.querySelector('.nav-links');
+// Mobile menu
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
 
-if (mobileMenuToggle) {
-    mobileMenuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-
-        // Animate hamburger icon
-        const spans = mobileMenuToggle.querySelectorAll('span');
-        if (navLinks.classList.contains('active')) {
-            spans[0].style.transform = 'rotate(45deg) translate(7px, 7px)';
-            spans[1].style.opacity = '0';
-            spans[2].style.transform = 'rotate(-45deg) translate(7px, -7px)';
-        } else {
-            spans[0].style.transform = 'none';
-            spans[1].style.opacity = '1';
-            spans[2].style.transform = 'none';
-        }
-    });
+function closeMenu() {
+    navLinks.classList.remove('active');
+    menuToggle.setAttribute('aria-expanded', 'false');
+    const [top, mid, bottom] = menuToggle.querySelectorAll('span');
+    top.style.transform = 'none';
+    mid.style.opacity = '1';
+    bottom.style.transform = 'none';
 }
 
-// Close mobile menu when clicking a link
-const navLinksItems = document.querySelectorAll('.nav-links a');
-navLinksItems.forEach(link => {
+menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('active');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+
+    const [top, mid, bottom] = menuToggle.querySelectorAll('span');
+    if (isOpen) {
+        top.style.transform = 'rotate(45deg) translate(5px, 5px)';
+        mid.style.opacity = '0';
+        bottom.style.transform = 'rotate(-45deg) translate(5px, -5px)';
+    } else {
+        closeMenu();
+    }
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => {
-        if (window.innerWidth <= 768) {
-            navLinks.classList.remove('active');
-            const spans = mobileMenuToggle.querySelectorAll('span');
-            spans[0].style.transform = 'none';
-            spans[1].style.opacity = '1';
-            spans[2].style.transform = 'none';
-        }
+        if (window.innerWidth <= 768) closeMenu();
     });
 });
 
-// Intersection Observer for scroll animations
-const observerOptions = {
-    threshold: 0.15,
-    rootMargin: '0px 0px -50px 0px'
-};
-
+// Fade sections in as they scroll into view
 const observer = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
         }
     });
-}, observerOptions);
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
 
-// Observe about section
-const aboutSection = document.querySelector('.about');
-if (aboutSection) {
-    observer.observe(aboutSection);
-}
-
-// Observe skill columns with staggered delay
-const skillColumns = document.querySelectorAll('.skill-column');
-skillColumns.forEach((column, index) => {
-    column.style.transitionDelay = `${index * 0.15}s`;
-    observer.observe(column);
+document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 3) * 0.1}s`;
+    observer.observe(el);
 });
 
-// Smooth scroll for anchor links (fallback for browsers without CSS scroll-behavior)
-document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function(e) {
-        const href = this.getAttribute('href');
+// Contact form
+const form = document.getElementById('contactForm');
+const status = document.getElementById('formStatus');
 
-        // Don't prevent default for contact link (it's just a placeholder)
-        if (href === '#contact') {
-            e.preventDefault();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-            return;
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    // Not wired up yet — say so instead of failing silently.
+    if (form.action.includes('YOUR_FORM_ID')) {
+        status.textContent = 'Form not connected yet. Create a free form at formspree.io and paste your ID into the form action in index.html.';
+        return;
+    }
+
+    status.textContent = 'Sending...';
+
+    try {
+        const response = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+        });
+
+        if (response.ok) {
+            status.textContent = 'Thanks — your message is on its way.';
+            form.reset();
+        } else {
+            status.textContent = 'Something went wrong. Email me directly instead.';
         }
-
-        const target = document.querySelector(href);
-        if (target) {
-            e.preventDefault();
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
-        }
-    });
-});
-
-// Add subtle parallax effect to portrait card (optional enhancement)
-window.addEventListener('scroll', () => {
-    const scrolled = window.pageYOffset;
-    const portraitCard = document.querySelector('.portrait-card');
-
-    if (portraitCard && window.innerWidth > 768) {
-        const rate = scrolled * 0.1;
-        portraitCard.style.transform = `translateY(${rate}px)`;
+    } catch {
+        status.textContent = 'Network error. Email me directly instead.';
     }
 });
-
-// Log to console (for development)
-console.log('Dark Portfolio - Ready');
-console.log('Replace placeholder content:');
-console.log('1. Update "YourNameHere" in the logo');
-console.log('2. Replace "[Your Name]" in the hero eyebrow text');
-console.log('3. Add your portrait image to .portrait-card');
-console.log('4. Update the about section bio');
-console.log('5. Modify skill columns to match your expertise');
-console.log('6. Update GitHub link in the header');
