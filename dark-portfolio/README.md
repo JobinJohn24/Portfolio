@@ -1,4 +1,4 @@
-# Dark Portfolio
+# Portfolio
 
 Single-page dark portfolio in plain HTML, CSS, and JavaScript. No build step — open `index.html` in a browser to see it.
 
@@ -6,16 +6,16 @@ Everything you'd want to change is marked with an `EDIT:` comment in the source.
 
 ## Where things live
 
-| What you want to change | File | Look for |
-|---|---|---|
-| Your name, nav links, GitHub URL | `index.html` | the `HEADER` block |
-| Greeting and big hero title | `index.html` | the `HERO` block |
-| Your photo | `index.html` | `EDIT: YOUR PHOTO` |
-| About paragraph, skill columns | `index.html` | the `ABOUT + SKILLS` block |
-| Projects | `index.html` | the `WORK` block |
-| Contact heading and form target | `index.html` | the `CONTACT` block |
-| Footer social links | `index.html` | the `FOOTER` block |
-| Colors and fonts | `style.css` | `EDIT: COLORS & FONTS` at the top |
+| What you want to change          | File           | Look for                            |
+| -------------------------------- | -------------- | ----------------------------------- |
+| Your name, nav links, GitHub URL | `index.html` | the`HEADER` block                 |
+| Greeting and big hero title      | `index.html` | the`HERO` block                   |
+| Your photo                       | `index.html` | `EDIT: YOUR PHOTO`                |
+| About paragraph, skill columns   | `index.html` | the`ABOUT + SKILLS` block         |
+| Projects                         | `index.html` | the`WORK` block                   |
+| Contact heading and form target  | `index.html` | the`CONTACT` block                |
+| Footer social links              | `index.html` | the`FOOTER` block                 |
+| Colors and fonts                 | `style.css`  | `EDIT: COLORS & FONTS` at the top |
 
 ## Adding your photo
 
