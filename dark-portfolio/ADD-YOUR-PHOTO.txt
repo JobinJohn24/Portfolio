@@ -1,0 +1,79 @@
+========================================
+  HOW TO ADD YOUR PHOTO - 3 EASY STEPS
+========================================
+
+STEP 1: Get Your Photo
+-----------------------
+- Use a professional headshot (LinkedIn photo works great)
+- Minimum size: 640px wide x 800px tall
+- Save it as: portrait.jpg
+- Place it in the same folder as index.html
+
+Your file should be here:
+/home/user/Portfolio/dark-portfolio/portrait.jpg
+
+
+STEP 2: Edit index.html
+-----------------------
+Open: dark-portfolio/index.html
+
+FIND (around line 51):
+    <div class="portrait-card">
+        <!-- Placeholder: Replace with your own portrait image -->
+        <div class="portrait-placeholder">
+            ... lots of SVG code ...
+        </div>
+    </div>
+
+REPLACE WITH:
+    <div class="portrait-card">
+        <img src="portrait.jpg" alt="Your Name" class="portrait-image">
+    </div>
+
+
+STEP 3: Add CSS
+---------------
+Open: dark-portfolio/style.css
+
+Add this code AFTER line 191:
+
+.portrait-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+}
+
+
+DONE! Preview by opening index.html in your browser.
+
+
+TROUBLESHOOTING
+---------------
+Photo not showing?
+→ Check filename is exactly "portrait.jpg" (lowercase)
+→ Check file is in dark-portfolio folder
+→ Hard refresh browser (Ctrl+Shift+R)
+
+Wrong size/cropping?
+→ Change "object-position: center bottom" to:
+  - "center top" (show top of photo)
+  - "center center" (centered)
+  - "left center" (shift left)
+  - "right center" (shift right)
+
+
+QUICK COPY-PASTE
+----------------
+HTML to paste (replaces lines 51-64):
+<div class="portrait-card">
+    <img src="portrait.jpg" alt="Jobin John" class="portrait-image">
+</div>
+
+CSS to paste (add after line 191):
+.portrait-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center bottom;
+}
