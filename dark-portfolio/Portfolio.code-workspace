@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "Portfolio",
+			"path": "../../../../Portfolio"
+		},
+		{
+			"name": "dark-portfolio",
+			"path": "."
+		}
+	],
+	"settings": {}
+}
