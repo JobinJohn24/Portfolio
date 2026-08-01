@@ -66,4 +66,4 @@ python3 -m http.server 8000
 
 ## Publishing
 
-See [DEPLOY.md](DEPLOY.md). Short version: push to `main` and the GitHub Actions workflow deploys this folder automatically, once GitHub Pages is set to "GitHub Actions" as its source.
+See [DEPLOY.md](DEPLOY.md). Short version: push to `main` and Vercel deploys this folder automatically. There's no build step — `vercel.json` at the repository root serves `dark-portfolio/` as the site root.
