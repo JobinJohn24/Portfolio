@@ -37,3 +37,7 @@ lerna-debug.log*
 .cache
 .temp
 .tmp
+
+# Stale nested path recreated by editors holding pre-restructure buffers.
+# Never a real source directory — see CUSTOMIZING.md.
+/Portfolio/
