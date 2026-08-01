@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- ============ EDIT: PAGE TITLE (browser tab) ============ -->
+    <title>Jobin John — Data Science & AI Developer</title>
+
+    <!-- ============ EDIT: SEO DESCRIPTION ============ -->
+    <meta name="description" content="Jobin John — Full stack developer working across data science, bioinformatics, and machine learning.">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- ==================================================
+         HEADER
+         EDIT: your name in the wordmark, nav labels, GitHub URL
+         ================================================== -->
+    <header class="header">
+        <div class="container">
+            <nav class="nav">
+                <a href="#home" class="logo">
+                    <span class="logo-strong">Jobin</span><span class="logo-light">John</span>
+                </a>
+
+                <div class="nav-links" id="navLinks">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#work">Work</a>
+                </div>
+
+                <a href="https://github.com/JobinJohn24" target="_blank" rel="noopener noreferrer" class="icon-link nav-github" aria-label="GitHub profile">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .5C5.73.5.9 5.48.9 11.79c0 5.05 3.29 9.33 7.86 10.84.57.1.78-.25.78-.56v-2c-3.2.68-3.87-1.4-3.87-1.4-.53-1.35-1.29-1.71-1.29-1.71-1.06-.71.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.04 1.77 2.73 1.26 3.4.96.1-.76.4-1.27.73-1.56-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.08.78 2.18v3.23c0 .31.21.67.79.56A11.3 11.3 0 0 0 23.1 11.8C23.1 5.48 18.27.5 12 .5z"/>
+                    </svg>
+                </a>
+
+                <button class="mobile-menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+                    <span></span><span></span><span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+
+    <!-- ==================================================
+         HERO
+         EDIT: greeting line, big title, button text
+         ================================================== -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-left">
+                    <p class="eyebrow">Hello, I'm Jobin John,</p>
+
+                    <!-- EDIT: keep the <br> to control where the line breaks -->
+                    <h1 class="hero-title">Data Science & AI<br>Developer</h1>
+
+                    <a href="#contact" class="cta-link">Contact Me</a>
+                </div>
+
+                <div class="hero-right">
+                    <div class="portrait-card">
+                        <img src="portrait.jpg" alt="Jobin John" class="portrait-image">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================================================
+         ABOUT + SKILLS
+         EDIT: the paragraph, and the three skill columns
+         ================================================== -->
+    <section id="about" class="section about reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-label">about</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="section-copy">
+                <p>I'm a developer working across data science and bioinformatics, building tools that turn messy biological data into something you can actually reason about. I like problems where the analysis and the interface both matter.</p>
+            </div>
+
+            <div class="skills-grid">
+                <!-- EDIT: skill name + experience line (copy a block to add more) -->
+                <div class="skill-column reveal">
+                    <h3 class="skill-heading">Front-End</h3>
+                    <p class="skill-subtext">5+ Years Experience</p>
+                </div>
+                <div class="skill-column reveal">
+                    <h3 class="skill-heading">Python</h3>
+                    <p class="skill-subtext">4 Years Experience</p>
+                </div>
+                <div class="skill-column reveal">
+                    <h3 class="skill-heading">Machine Learning</h3>
+                    <p class="skill-subtext">150+ Hours Experience</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================================================
+         WORK
+         EDIT: intro line, then each project card
+         To add a project: copy a whole <article class="project-card"> block
+         ================================================== -->
+    <section id="work" class="section work reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-label">work</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="section-copy">
+                <p>A short line about the kind of work you do — the tools you reach for and the problems you like solving.</p>
+            </div>
+
+            <div class="projects-grid">
+
+                <!-- ---------- PROJECT 1 ---------- -->
+                <article class="project-card reveal">
+                    <!-- EDIT: link to the live site or GitHub repo -->
+                    <a href="https://github.com/JobinJohn24" target="_blank" rel="noopener noreferrer" class="project-thumb">
+                        <!-- EDIT: swap for a screenshot -> <img src="project-1.jpg" alt="Project one"> -->
+                        <div class="thumb-placeholder">
+                            <span class="thumb-word"><strong>Port</strong>Folio</span>
+                            <span class="thumb-note">Add project-1.jpg</span>
+                        </div>
+                    </a>
+                    <!-- EDIT: project name + tech used -->
+                    <h3 class="project-title">Design Portfolio</h3>
+                    <p class="project-tags">HTML &nbsp; CSS &nbsp; JAVASCRIPT</p>
+                </article>
+
+                <!-- ---------- PROJECT 2 ---------- -->
+                <article class="project-card reveal">
+                    <a href="https://github.com/JobinJohn24" target="_blank" rel="noopener noreferrer" class="project-thumb">
+                        <div class="thumb-placeholder">
+                            <span class="thumb-word"><strong>Port</strong>Folio</span>
+                            <span class="thumb-note">Add project-2.jpg</span>
+                        </div>
+                    </a>
+                    <h3 class="project-title">Design Portfolio</h3>
+                    <p class="project-tags">HTML &nbsp; CSS &nbsp; JAVASCRIPT</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================================================
+         CONTACT
+         EDIT: heading, intro line, and the form action below
+         ================================================== -->
+    <section id="contact" class="section contact reveal">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-label contact-label">Contact Me</h2>
+                <div class="divider"></div>
+            </div>
+
+            <div class="section-copy">
+                <p>I would love to hear about your project and how I can help. Please fill in the form, and I'll get back to you as soon as possible.</p>
+            </div>
+
+            <!-- ============================================
+                 EDIT: replace YOUR_FORM_ID with a Formspree ID
+                 (free at formspree.io) so the form actually sends.
+                 Until you do, submitting shows a reminder instead.
+                 ============================================ -->
+            <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+                <div class="form-row">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-row">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-row">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="3" required></textarea>
+                </div>
+
+                <button type="submit" class="form-submit">SEND MESSAGE</button>
+                <p class="form-status" id="formStatus" role="status"></p>
+            </form>
+        </div>
+    </section>
+
+
+    <!-- ==================================================
+         FOOTER
+         EDIT: wordmark + social links (delete any you don't use)
+         ================================================== -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <a href="#home" class="logo">
+                <span class="logo-strong">Jobin</span><span class="logo-light">John</span>
+            </a>
+
+            <div class="footer-socials">
+                <a href="https://www.linkedin.com/in/jobin-john-0a5942211/" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="LinkedIn">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M4.98 3.5A2.5 2.5 0 1 1 0 3.5a2.5 2.5 0 0 1 4.98 0zM.24 8.15h4.5V24H.24zM8.34 8.15h4.31v2.17h.06c.6-1.13 2.06-2.33 4.25-2.33 4.54 0 5.38 2.99 5.38 6.88V24h-4.5v-7.24c0-1.73-.03-3.95-2.4-3.95-2.4 0-2.77 1.88-2.77 3.82V24h-4.5z"/>
+                    </svg>
+                </a>
+                <a href="mailto:johnjobin8294@gmail.com" class="icon-link" aria-label="Email">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2"/>
+                        <path d="m2 7 10 6 10-6"/>
+                    </svg>
+                </a>
+                <a href="https://github.com/JobinJohn24" target="_blank" rel="noopener noreferrer" class="icon-link" aria-label="GitHub">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .5C5.73.5.9 5.48.9 11.79c0 5.05 3.29 9.33 7.86 10.84.57.1.78-.25.78-.56v-2c-3.2.68-3.87-1.4-3.87-1.4-.53-1.35-1.29-1.71-1.29-1.71-1.06-.71.08-.7.08-.7 1.17.08 1.78 1.19 1.78 1.19 1.04 1.77 2.73 1.26 3.4.96.1-.76.4-1.27.73-1.56-2.55-.29-5.23-1.28-5.23-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.12 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.08.78 2.18v3.23c0 .31.21.67.79.56A11.3 11.3 0 0 0 23.1 11.8C23.1 5.48 18.27.5 12 .5z"/>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
