@@ -72,9 +72,9 @@ form.addEventListener('submit', async (e) => {
             status.textContent = 'Thanks — your message is on its way.';
             form.reset();
         } else {
-            status.textContent = 'Something went wrong. Email me directly instead.';
+            status.textContent = 'Something went wrong. Email me directly at johnjobin8294@gmail.com.';
         }
     } catch {
-        status.textContent = 'Network error. Email me directly instead.';
+        status.textContent = 'Network error. Email me directly at johnjobin8294@gmail.com.';
     }
 });

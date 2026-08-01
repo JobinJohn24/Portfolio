@@ -184,6 +184,12 @@
                     <textarea id="message" name="message" rows="3" required></textarea>
                 </div>
 
+                <!-- Formspree: subject line on the email it sends you -->
+                <input type="hidden" name="_subject" value="New message from your portfolio site">
+
+                <!-- Formspree spam trap: invisible to people, bots fill it in -->
+                <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+
                 <button type="submit" class="form-submit">SEND MESSAGE</button>
                 <p class="form-status" id="formStatus" role="status"></p>
             </form>
