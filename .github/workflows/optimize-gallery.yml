@@ -1,0 +1,46 @@
+name: Optimize gallery photos
+
+on:
+  push:
+    paths:
+      - "dark-portfolio/gallery/photos/**"
+
+permissions:
+  contents: write
+
+jobs:
+  optimize-gallery:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install image dependencies
+        run: python -m pip install pillow pillow-heif
+
+      - name: Convert gallery photos
+        run: python scripts/optimize_gallery.py
+
+      - name: Commit generated WebP files
+        run: |
+          git add dark-portfolio/gallery/photos/
+
+          if git diff --cached --quiet; then
+            echo "No generated changes to commit."
+            exit 0
+          fi
+
+          if ! git diff --cached --name-only --diff-filter=ACM | grep -qiE '\.webp$'; then
+            echo "No WebP output was produced; skipping commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(gallery): auto-convert photos to WebP"
+          git push
