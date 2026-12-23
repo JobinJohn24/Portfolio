@@ -61,18 +61,40 @@
 .polaroid-label {
     position: absolute;
     right: 20px;
-    bottom: 14px;
+    bottom: 7px;
     left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
     overflow: hidden;
     color: #222226;
-    font-family: var(--font-heading);
-    font-size: 13px;
-    font-weight: 600;
-    line-height: 20px;
-    letter-spacing: 0.15px;
     text-align: center;
+}
+
+.polaroid-topic,
+.polaroid-caption {
+    display: block;
+    overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+}
+
+.polaroid-topic {
+    font-family: var(--font-heading);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.15px;
+}
+
+.polaroid-caption {
+    font-family: var(--font-body);
+    font-size: 10px;
+    line-height: 14px;
+}
+
+.polaroid-caption:empty {
+    display: none;
 }
 
 .lightbox[hidden] {

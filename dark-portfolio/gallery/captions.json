@@ -1,3 +1,6 @@
 {
-  "example-photo.webp": "Custom Photo Name"
+  "example-photo.webp": {
+    "topic": "City lights",
+    "caption": "The skyline pulled an all-nighter."
+  }
 }

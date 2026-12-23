@@ -92,31 +92,44 @@ async function fetchCaptionOverrides() {
     }
 }
 
-function titleForPhoto(filename) {
-    const customTitle = captionOverrides[filename];
-    return typeof customTitle === 'string' && customTitle.trim()
-        ? customTitle.trim()
-        : titleFromFilename(filename);
+function detailsForPhoto(filename) {
+    const customDetails = captionOverrides[filename];
+    const hasCustomDetails = customDetails && typeof customDetails === 'object' && !Array.isArray(customDetails);
+    const topic = hasCustomDetails ? customDetails.topic : customDetails;
+    const caption = hasCustomDetails ? customDetails.caption : '';
+
+    return {
+        topic: typeof topic === 'string' && topic.trim()
+            ? topic.trim()
+            : titleFromFilename(filename),
+        caption: typeof caption === 'string' ? caption.trim() : '',
+    };
 }
 
 function renderPhotos() {
     galleryGrid.replaceChildren();
 
-    photos.forEach(({ filename, title }, index) => {
+    photos.forEach(({ filename, topic, caption }, index) => {
         const button = document.createElement('button');
         button.className = 'gallery-card';
         button.type = 'button';
-        button.setAttribute('aria-label', `View ${title}`);
+        button.setAttribute('aria-label', `View ${topic}`);
 
         const image = document.createElement('img');
         image.src = `./photos/${encodeURIComponent(filename)}`;
-        image.alt = title;
+        image.alt = topic;
         image.loading = 'lazy';
         image.decoding = 'async';
 
         const label = document.createElement('span');
         label.className = 'polaroid-label';
-        label.textContent = title;
+        const topicLabel = document.createElement('span');
+        topicLabel.className = 'polaroid-topic';
+        topicLabel.textContent = topic;
+        const captionLabel = document.createElement('span');
+        captionLabel.className = 'polaroid-caption';
+        captionLabel.textContent = caption;
+        label.append(topicLabel, captionLabel);
 
         button.append(image, label);
         button.addEventListener('click', () => openLightbox(index, button));
@@ -126,11 +139,11 @@ function renderPhotos() {
 
 function showPhoto(index) {
     activePhotoIndex = (index + photos.length) % photos.length;
-    const { filename, title } = photos[activePhotoIndex];
+    const { filename, topic, caption } = photos[activePhotoIndex];
 
     lightboxImage.src = `./photos/${encodeURIComponent(filename)}`;
-    lightboxImage.alt = title;
-    lightboxCaption.textContent = title;
+    lightboxImage.alt = topic;
+    lightboxCaption.textContent = caption ? `${topic} — ${caption}` : topic;
 }
 
 function openLightbox(index, trigger) {
@@ -233,7 +246,10 @@ async function loadGallery() {
         }
 
         captionOverrides = await fetchCaptionOverrides();
-        photos = names.map(filename => ({ filename, title: titleForPhoto(filename) }));
+        photos = names.map(filename => ({
+            filename,
+            ...detailsForPhoto(filename),
+        }));
         renderPhotos();
         galleryStatus.textContent = '';
         galleryStatus.hidden = true;
