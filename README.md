@@ -5,7 +5,7 @@
 
 Welcome to my portfolio! This repository serves as an overview of my technical projects, analytical workflows, and applied problem-solving across data science and computational biology.
 
-🌐 **Portfolio:** [View My Portfolio](https://portfolio-b5zb62dbw-jobinjohn24s-projects.vercel.app/)
+🌐 **Portfolio:** [View My Portfolio](https://jobinj.app/)
 
 ---
 
